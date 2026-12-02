@@ -15,12 +15,15 @@ def has(name): return rel_of(name) in IM
 def pic(name,alt,R,cls='',eager=False,sizes='(max-width:900px) 100vw, 50vw',cut=None):
     m=IM[rel_of(name)]; b=R+'assets/img/'+m['base']
     iscut = m['alpha'] if cut is None else cut
+    parts=[]
+    if m.get('sm4'):
+        parts.append(f"{R}assets/img/{m['sm4']} 400w")
     if m.get('sm'):
         sm_tag=m['sm'].rsplit('-',1)[-1].split('.')[0]
         sm_w=sm_tag if sm_tag.isdigit() else '800'
-        srcset=f"{R}assets/img/{m['sm']} {sm_w}w, {b}.webp {m['w']}w"
-    else:
-        srcset=f"{b}.webp {m['w']}w"
+        parts.append(f"{R}assets/img/{m['sm']} {sm_w}w")
+    parts.append(f"{b}.webp {m['w']}w")
+    srcset=', '.join(parts)
     c=(cls+' '+('cut' if iscut else 'cov')).strip()
     ld='eager" fetchpriority="high' if eager else 'lazy'
     return (f'<picture><source type="image/webp" srcset="{srcset}" sizes="{sizes}">'
@@ -28,10 +31,12 @@ def pic(name,alt,R,cls='',eager=False,sizes='(max-width:900px) 100vw, 50vw',cut=
 def full(name,R):
     m=IM[rel_of(name)]; return f"{R}assets/img/{m['base']}.webp"
 
-def logo_svg(ids=False,tm=False,cls='mlogo',label='Maharshi Industries logo',hidden=False):
-    i=(lambda x:f' id="{x}"') if ids else (lambda x:'')
+def logo_svg(ids=False,tm=False,cls='mlogo',label='Maharshi Industries logo',hidden=False,R='',external=False):
     vb='54 1 446 369' if tm else '54 1 398 369'
     a=' aria-hidden="true" focusable="false"' if hidden else f' role="img" aria-label="{label}"'
+    if external and not ids and not tm:
+        return f'<svg class="{cls}" viewBox="{vb}" xmlns="http://www.w3.org/2000/svg"{a}><use href="{R}assets/logo/mipl-sprite.svg#mark"/></svg>'
+    i=(lambda x:f' id="{x}"') if ids else (lambda x:'')
     t=f'<g class="tm"{i("mipl-tm")}><path d="{P["tm"]}"/></g>' if tm else ''
     return (f'<svg class="{cls}" viewBox="{vb}" xmlns="http://www.w3.org/2000/svg"{a}>'
       f'<g{i("mipl-blue")}><path{i("mipl-body-left")} class="bp" d="{P["body-left"]}"/><path{i("mipl-body-right")} class="bp" d="{P["body-right"]}"/><path{i("mipl-bar")} class="bar" d="{P["bar"]}"/></g>'

@@ -1,10 +1,28 @@
-import json, os, re, sys, base64
+import json, os, re, sys, base64, hashlib
 SRC=os.path.dirname(os.path.abspath(__file__))
 OUT=os.path.dirname(SRC)
 sys.path.insert(0,SRC)
+
+HASH_RX=re.compile(r'\.[0-9a-f]{8}(\.[^.]+)$')
+def unhash_assets():
+    adir=os.path.join(OUT,'assets')
+    for root,_,files in os.walk(adir):
+        for fn in files:
+            m=HASH_RX.search(fn)
+            if not m: continue
+            canon=HASH_RX.sub(m.group(1),fn)
+            src_p=os.path.join(root,fn); dst_p=os.path.join(root,canon)
+            if os.path.exists(dst_p): os.remove(dst_p)
+            os.replace(src_p,dst_p)
+unhash_assets()
+
 from data import *
 # ---- assets: css, fonts already copied, js ----
-css=open(os.path.join(SRC,'v2.css'),encoding='utf-8').read()
+def min_css(s):
+    s=re.sub(r'/\*.*?\*/','',s,flags=re.S)
+    s=re.sub(r'\s*\n\s*','',s)
+    return re.sub(r'\s*([{}:;,])\s*',r'\1',s)
+css=min_css(open(os.path.join(SRC,'v2.css'),encoding='utf-8').read())
 open(os.path.join(OUT,'assets','css','v2.css'),'w',encoding='utf-8').write(css)
 for f in ['v2.js','v2-3d.js']:
     fp=os.path.join(SRC,f)
@@ -45,7 +63,7 @@ open(os.path.join(OUT,'assets','js','search-index.js'),'w',encoding='utf-8').wri
 
 # ---- chrome ----
 NAVL=[('products.html','Products'),('about.html','About'),('clients.html','Clients'),('careers.html','Careers')]
-def head(title,desc,R,path,theme):
+def head(title,desc,R,path,theme,extra_head=''):
     ld={"@context":"https://schema.org","@type":"Organization","name":CO['name'],"alternateName":"MIPL","url":DOMAIN,"logo":DOMAIN+"assets/logo/mipl-logo.svg","email":CT['email'],"telephone":"+91 97273 88634","foundingDate":"2014",
         "address":{"@type":"PostalAddress","streetAddress":"505-509, 5th Floor, Aarya Epoch, Navrangpura","addressLocality":"Ahmedabad","addressRegion":"Gujarat","postalCode":"380009","addressCountry":"IN"},"sameAs":[CT['linkedin']]}
     return f'''<!doctype html>
@@ -56,18 +74,14 @@ def head(title,desc,R,path,theme):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Maharshi Industries Pvt. Ltd."><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{DOMAIN}{path}"><meta property="og:image" content="{DOMAIN}assets/og/og-default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{DOMAIN}assets/og/og-default.jpg">
 <link rel="icon" href="{R}favicon.ico" sizes="48x48"><link rel="icon" href="{R}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png"><link rel="manifest" href="{R}site.webmanifest">
-<link rel="preload" href="{R}assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{R}assets/fonts/geistmono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{R}assets/fonts/iserif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{R}assets/fonts/iserif-i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{R}assets/css/v2.css">
-<script>(function(h){{h.classList.add('js');try{{if(sessionStorage.getItem('miplCurtain')==='1'){{sessionStorage.removeItem('miplCurtain');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('arriving')}}}}catch(e){{}}setTimeout(function(){{h.classList.remove('arriving')}},2500)}})(document.documentElement);</script>
+<script>(function(h){{h.classList.add('js');try{{if(sessionStorage.getItem('miplCurtain')==='1'){{sessionStorage.removeItem('miplCurtain');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('arriving')}}}}catch(e){{}}setTimeout(function(){{h.classList.remove('arriving')}},1500)}})(document.documentElement);</script>
 <script type="application/ld+json">{json.dumps(ld)}</script></head>'''
 def nav(R,cur):
     li=''.join(f'<li><a href="{R}{h}"{" aria-current=page" if cur==h else ""}>{t}</a></li>' for h,t in NAVL)
     sub=''.join(f'<li><a href="{R}products/{L["slug"]}.html">{e(L["short"])}</a></li>' for L in LINES)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<header class="nav"><a class="brand" href="{R}index.html" aria-label="Maharshi Industries, home">{logo_svg(hidden=True)}<b>MIPL</b></a>
+<header class="nav"><a class="brand" href="{R}index.html" aria-label="Maharshi Industries, home">{logo_svg(hidden=True,R=R,external=True)}<b>MIPL</b></a>
 <nav aria-label="Main"><ul>{li}</ul></nav>
 <div class="nright"><button class="kbtn" type="button" data-cmdk aria-label="Search the site (Ctrl+K)"><span aria-hidden="true">⌕</span><span class="t">Search</span><kbd aria-hidden="true">Ctrl K</kbd></button>
 <a class="btn solid navcta magnetic" href="{R}contact.html"><span class="lbl">Contact</span> <span class="ar">↗</span></a>
@@ -76,7 +90,7 @@ def nav(R,cur):
 def footer(R):
     pl=''.join(f'<li><a href="{R}products/{L["slug"]}.html">{e(LN(L))}</a></li>' for L in LINES)
     return f'''<footer class="foot" data-theme-foot><div class="wrap"><div class="fgrid">
-<div class="fbrand">{logo_svg(label="Maharshi Industries logo")}<p><b style="color:var(--fg)">Maharshi Industries Pvt. Ltd.</b><br>{e(CO["motto"])}. Part of the {e(CO["group"])}, Ahmedabad, since 2014.</p><img class="mii" src="{R}assets/img/make-india-logo.png" alt="Make in India" width="74" height="34" loading="lazy"></div>
+<div class="fbrand">{logo_svg(label="Maharshi Industries logo",R=R,external=True)}<p><b style="color:var(--fg)">Maharshi Industries Pvt. Ltd.</b><br>{e(CO["motto"])}. Part of the {e(CO["group"])}, Ahmedabad, since 2014.</p><img class="mii" src="{R}assets/img/make-india-logo.png" alt="Make in India" width="74" height="34" loading="lazy"></div>
 <div><p class="mono">Products</p><ul>{pl}</ul></div>
 <div><p class="mono">Company</p><ul><li><a href="{R}about.html">About</a></li><li><a href="{R}clients.html">Clients &amp; deliveries</a></li><li><a href="{R}careers.html">Careers</a></li><li><a href="{R}contact.html">Contact</a></li><li><a href="{e(CT["linkedin"])}" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div>
 <div><p class="mono">Visit</p><ul><li style="font-size:15px">{e(CT["address"])}</li><li><a href="mailto:{CT["email"]}">{CT["email"]}</a></li><li><a href="tel:+919727388634">{CT["mobile"]}</a></li><li class="mut" style="font-size:14px">{e(CT["hours"])}</li></ul></div></div>
@@ -91,12 +105,15 @@ def chrome(R,sticky=True):
 <div class="hreveal" aria-hidden="true"></div>
 <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i></div>''')
 def scripts(R,three=False):
-    s=f'<script src="{R}assets/vendor/gsap.min.js"></script><script src="{R}assets/vendor/ScrollTrigger.min.js"></script><script src="{R}assets/vendor/lenis.min.js"></script><script src="{R}assets/js/search-index.js"></script><script src="{R}assets/js/v2.js"></script>'
-    if three: s+=f'<script src="{R}assets/js/v2-3d.js" data-vendor="{R}assets/vendor/"></script>'
+    s=(f'<script defer src="{R}assets/vendor/gsap.min.js"></script>'
+       f'<script defer src="{R}assets/vendor/ScrollTrigger.min.js"></script>'
+       f'<script defer src="{R}assets/vendor/lenis.min.js"></script>'
+       f'<script defer src="{R}assets/js/v2.js" data-search-index="{R}assets/js/search-index.js"></script>')
+    if three: s+=f'<script defer src="{R}assets/js/v2-3d.js" data-vendor="{R}assets/vendor/" data-three="{R}assets/vendor/three.min.js" data-svgloader="{R}assets/vendor/SVGLoader.js" data-logo="{R}assets/logo/mipl-logo-mark.svg"></script>'
     return s
-def page(fn,title,desc,body,R='',cur='',theme='light',extra='',sticky=True,three=False):
+def page(fn,title,desc,body,R='',cur='',theme='light',extra='',sticky=True,three=False,extra_head=''):
     path=fn if fn!='index.html' else ''
-    doc=head(title,desc,R,path,theme)+f'\n<body>\n<div id="prog" aria-hidden="true"></div><div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>{extra}{nav(R,cur)}\n<main id="main" tabindex="-1">{body}</main>\n{footer(R)}\n{chrome(R,sticky)}\n{scripts(R,three)}\n</body></html>'
+    doc=head(title,desc,R,path,theme,extra_head)+f'\n<body>\n<div id="prog" aria-hidden="true"></div><div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>{extra}{nav(R,cur)}\n<main id="main" tabindex="-1">{body}</main>\n{footer(R)}\n{chrome(R,sticky)}\n{scripts(R,three)}\n</body></html>'
     p=os.path.join(OUT,fn); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(doc)
 def band(R,label,title,href,btn):
     return f'<div class="band" data-up><div><p class="mono">{label}</p><h2 class="h-m" style="margin-top:14px;max-width:820px">{title}</h2></div><a class="btn solid magnetic" href="{href}"><span class="lbl">{btn}</span> <span class="ar">→</span></a></div>'
@@ -145,12 +162,12 @@ def build_index():
     R=''
     intro=f'''<div id="intro" aria-hidden="true"><div class="door l"></div><div class="door r"></div><div class="stage">{logo_svg(ids=True,tm=True,hidden=True).replace('class="mlogo"','class="mlogo" id="ilogo"',1)}
 <div class="wm" id="wm">{''.join('<span class="sp"></span>' if ch==' ' else f'<span>{ch}</span>' for ch in 'MAHARSHI INDUSTRIES')}</div></div><button class="skipintro" type="button">Skip intro</button></div>
-<script>setTimeout(function(){{if(!window.__introDone){{var i=document.getElementById('intro');if(i)i.remove();document.body.classList.remove('lock');var n=document.querySelector('.nav .mlogo');if(n)n.style.opacity=1}}}},2000);</script>'''
+<script>setTimeout(function(){{if(!window.__introDone){{var i=document.getElementById('intro');if(i)i.remove();var n=document.querySelector('.nav .mlogo');if(n)n.style.opacity=1}}}},1000);</script>'''
     stack=''.join(f'''<article class="scard" style="--i:{i}"><div class="tx"><div><span class="num" aria-hidden="true">{L["n"]:02d}</span><h3>{e(LN(L))}</h3><p>{e(L["summary"])}</p></div>
 <div><div class="chips" style="margin-bottom:18px">{"".join(f'<span class="chip">{e(p["name"].split(" (")[0])}</span>' for p in L["products"][:4])}</div><a class="btn magnetic" href="products/{L["slug"]}.html"><span class="lbl">Explore {e(L.get("label",L["short"]))}</span> <span class="ar">→</span></a></div></div>
-<div class="ph" style="background-image:url({full(L["hero"],R)})">{pic(L["hero"],LN(L),R,sizes="(max-width:900px) 100vw, 55vw")}</div></article>''' for i,L in enumerate(LINES))
-    ring=''.join(f'<a class="rc" href="products/{s[3]}.html" style="--k:{i}"><span class="rph" data-cursor="Open">{pic(s[2],s[0],R,sizes="320px")}</span><span class="rtx"><span class="mono">{i+1:02d} · {e(s[1])}</span><b>{e(s[0])}</b></span></a>' for i,s in enumerate(SHOW))
-    sect=''.join(f'<li><a href="products.html?sector={e(s)}"><span class="mono">{i+1:02d}</span><span class="thumb">{pic(SECTOR_IMG.get(s,"NDT-Boiler.jpg"),"",R,sizes="220px")}</span><span class="t">{e(s)}</span><span class="go mono">{sum(1 for x in ALLP if s in x["tags"])} solutions <span class="ar" aria-hidden="true">↗</span></span></a></li>' for i,s in enumerate(SECTORS))
+<div class="ph">{pic(L["hero"],LN(L),R,sizes="(max-width:900px) 92vw, 55vw")}</div></article>''' for i,L in enumerate(LINES))
+    ring=''.join(f'<a class="rc" href="products/{s[3]}.html" style="--k:{i}"><span class="rph" data-cursor="Open">{pic(s[2],s[0],R,sizes="(max-width:900px) 78vw, 300px")}</span><span class="rtx"><span class="mono">{i+1:02d} · {e(s[1])}</span><b>{e(s[0])}</b></span></a>' for i,s in enumerate(SHOW))
+    sect=''.join(f'<li><a href="products.html?sector={e(s)}"><span class="mono">{i+1:02d}</span><span class="thumb">{pic(SECTOR_IMG.get(s,"NDT-Boiler.jpg"),"",R,sizes="(max-width:767px) 56px, 220px")}</span><span class="t">{e(s)}</span><span class="go mono">{sum(1 for x in ALLP if s in x["tags"])} solutions <span class="ar" aria-hidden="true">↗</span></span></a></li>' for i,s in enumerate(SECTORS))
     wall=''.join(client_tile(c,R) for c in CLIENTS)
     vm=''.join(f'<span>{e(LN(L))}</span>' if i%2==0 else f'<span class="serif">{e(LN(L))}</span>' for i,L in enumerate(LINES))
     body=f'''
@@ -158,7 +175,7 @@ def build_index():
 <h1 class="h-xl" data-hsplit>Solution for a <span class="serif">smarter</span> world<span class="red">.</span></h1></div>
 <div class="meta fade-in"><p class="mono">Robotics · Bomb Detection &amp; Disposal (BDDS) · Drones &amp; UAV<br>AR/VR · AI/ML · Soldier wearables (IoBT) · Automation · SPM</p><p class="mono">Ahmedabad, India</p></div></div>
 <div class="ctas fade-in"><a class="btn solid magnetic" href="products.html"><span class="lbl">Find a solution</span> <span class="ar">→</span></a><button class="btn magnetic" type="button" data-cmdk><span class="lbl">Quick search</span> <kbd class="mono" style="margin-left:4px">Ctrl K</kbd></button></div></div>
-<div class="hmask"><div class="frame"><video autoplay muted loop playsinline preload="auto" poster="assets/video/poster.jpg" aria-hidden="true"><source src="assets/video/home-720.mp4" type="video/mp4" media="(max-width: 900px)"><source src="assets/video/home.mp4" type="video/mp4"></video></div>
+<div class="hmask"><div class="frame"><img class="hposter" src="assets/video/poster.webp" alt="MIPL robotics and defence systems showcase" width="1280" height="720" fetchpriority="high" decoding="sync"><video class="hvid" muted loop playsinline preload="none" data-src-mob="assets/video/home-720.mp4" data-src-desk="assets/video/home.mp4" aria-hidden="true"></video></div>
 <div class="cap"><p class="h-s">Robots, simulators and intelligent machines for the places people shouldn't have to go.</p><p class="mono">Scroll ↓</p></div></div></section>
 
 <section class="sec" data-theme="dark"><div class="wrap"><p class="pill mono" style="margin-bottom:34px">(01) Company</p>
@@ -175,9 +192,9 @@ def build_index():
 <section class="explode" data-theme="dark" aria-label="Telescopic Manipulator, in detail"><div class="ex-head"><p class="pill mono" style="margin-bottom:14px">(04) Unpacked</p><h2 class="h-m">Telescopic <span class="serif">Manipulator</span></h2></div>
 <div class="ex-stage"><div class="ex-top"><div class="ex-main"><div class="ex-half l">{pic("TM ADGP.jpeg","Telescopic Manipulator demonstration",R,sizes="60vw")}</div><div class="ex-half r" aria-hidden="true">{pic("TM ADGP.jpeg","",R,sizes="60vw")}</div></div>
 <div class="ex-core"><p class="mono" style="color:#ECEAE4">Bomb Detection &amp; Disposal (BDDS)</p><h3>Handles suspicious objects from a safe distance.</h3><p style="max-width:440px;color:#cfcdc6;font-size:15px">Grips objects as light as an egg without breakage. Folds into a portable wheeled case.</p><a class="btn magnetic" href="products/bomb-detection-disposal.html#telescopic-manipulator" style="margin-top:8px;color:#ECEAE4"><span class="lbl">Full specs</span> <span class="ar">→</span></a></div></div>
-<div class="ex-layers"><div class="ex-layer">{pic("Telescopic-Manipulator-1-1536x864.jpg","Telescopic Manipulator with operators",R,sizes="360px")}</div>
-<div class="ex-layer cut">{pic("bomb-home-img.jpg","Telescopic Manipulator claw",R,sizes="360px")}</div>
-<div class="ex-layer">{pic("Training-Demonstartion-@-Tamilnadu-Commado-Force-1536x864.jpg","Training for Tamil Nadu Commando Force",R,sizes="360px")}</div></div>
+<div class="ex-layers"><div class="ex-layer">{pic("Telescopic-Manipulator-1-1536x864.jpg","Telescopic Manipulator with operators",R,sizes="(max-width:900px) 30vw, 360px")}</div>
+<div class="ex-layer cut">{pic("bomb-home-img.jpg","Telescopic Manipulator claw",R,sizes="(max-width:900px) 30vw, 360px")}</div>
+<div class="ex-layer">{pic("Training-Demonstartion-@-Tamilnadu-Commado-Force-1536x864.jpg","Training for Tamil Nadu Commando Force",R,sizes="(max-width:900px) 30vw, 360px")}</div></div>
 <div class="ex-callouts"><div class="ex-callout"><b>5 m</b>Length fully extended · 900 mm collapsed</div><div class="ex-callout"><b>25 kg</b>Lifting capacity</div>
 <div class="ex-callout"><b>6 h</b>Continuous operation on a Li-ion battery</div><div class="ex-callout"><b>3 m+</b>Minimum stand-off distance</div></div></div></section>
 
@@ -198,7 +215,7 @@ def build_index():
 <section class="ending" data-theme="dark"><div class="wrap"><div class="logo3d" data-3d="logo"><img class="l3d-fallback" src="assets/logo/mipl-logo-dark.svg" alt="Maharshi Industries logo" width="300" height="248" loading="lazy" decoding="async"></div>
 <p class="pill mono" style="margin-bottom:24px">(10) Make in India</p><h2 class="big" data-split>Navnirmit <span class="serif">Bharat.</span></h2>
 <div class="shead" style="margin:50px 0 0"><p class="lead">Aatma-Nirbhar Bharat · New India, Self-Reliant India. Tell us what you need built.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid magnetic" href="contact.html"><span class="lbl">Start a project</span> <span class="ar">→</span></a><a class="btn magnetic" href="mailto:info@miplsolns.com"><span class="lbl">info@miplsolns.com</span></a></div></div></div></section>'''
-    page('index.html','MIPL — Maharshi Industries | Solution for a Smarter World','MIPL designs and builds robotics, drones & UAV, bomb detection & disposal systems, underwater ROVs, VR/AR simulators, AI/ML, soldier wearables (IoBT), industrial automation and special purpose machinery in India.',body,R,'',extra=intro,three=True)
+    page('index.html','MIPL — Maharshi Industries | Solution for a Smarter World','MIPL designs and builds robotics, drones & UAV, bomb detection & disposal systems, underwater ROVs, VR/AR simulators, AI/ML, soldier wearables (IoBT), industrial automation and special purpose machinery in India.',body,R,'',extra=intro,three=True,extra_head='<link rel="preload" as="image" href="assets/video/poster.webp" fetchpriority="high">\n')
 
 # ---------------- PRODUCTS (finder) ----------------
 def build_products_index():
@@ -364,4 +381,83 @@ def build_404():
 build_index(); build_products_index(); build_products(); build_about(); build_clients(); build_careers(); build_contact(); build_404()
 pages=['','products.html']+[f'products/{L["slug"]}.html' for L in LINES]+['mini-rov.html','mini-rov-eod.html','about.html','clients.html','careers.html','contact.html']
 open(os.path.join(OUT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOMAIN}{p}</loc></url>\n' for p in pages)+'</urlset>\n')
-print('ok', len(ALLP),'products', SECTORS)
+
+# ---- normalize mini-rov HTML files before hashing ----
+for mfn in ('mini-rov.html','mini-rov-eod.html'):
+    mp=os.path.join(OUT,mfn)
+    if not os.path.exists(mp): continue
+    mt=open(mp,encoding='utf-8').read()
+    mt=re.sub(r'(assets/[^"\'\s?#]+?)\.[0-9a-f]{8}(\.[A-Za-z0-9]+)',r'\1\2',mt)
+    open(mp,'w',encoding='utf-8').write(mt)
+
+def file_hash(fp):
+    h=hashlib.sha256()
+    with open(fp,'rb') as f:
+        for ch in iter(lambda:f.read(65536),b''): h.update(ch)
+    return h.hexdigest()[:8]
+
+def rehash_assets():
+    adir=os.path.join(OUT,'assets')
+    hmap={}
+    def add_hash(rel_unix):
+        fp=os.path.join(OUT,rel_unix)
+        if not os.path.exists(fp): return rel_unix
+        d=file_hash(fp)
+        stem,ext=os.path.splitext(rel_unix)
+        hashed=f'{stem}.{d}{ext}'
+        hmap[rel_unix]=hashed
+        return hashed
+
+    # 1. Hash raw leaf assets first (fonts, logo, img, video, vendor, og)
+    for sub in ('fonts','logo','img','video','vendor','og'):
+        sdir=os.path.join(adir,sub)
+        if not os.path.exists(sdir): continue
+        for root,_,files in os.walk(sdir):
+            for fn in files:
+                fp=os.path.join(root,fn)
+                rel=os.path.relpath(fp,OUT).replace('\\','/')
+                add_hash(rel)
+
+    # 2. Rewrite CSS url() refs (../fonts/..., ../img/..., etc.), then hash CSS
+    cdir=os.path.join(adir,'css')
+    css_sub_map={k[len('assets/'):]:v[len('assets/'):] for k,v in hmap.items()}
+    css_rx=re.compile(r'('+'|'.join(re.escape(k) for k in sorted(css_sub_map,key=len,reverse=True))+r')(?![A-Za-z0-9_./-])')
+    if os.path.exists(cdir):
+        for fn in os.listdir(cdir):
+            if not fn.endswith('.css'): continue
+            fp=os.path.join(cdir,fn)
+            txt=open(fp,encoding='utf-8').read()
+            txt=re.sub(r'([A-Za-z0-9_./-]+?)\.[0-9a-f]{8}(\.[A-Za-z0-9]+)',r'\1\2',txt)
+            txt=css_rx.sub(lambda m:css_sub_map[m.group(1)],txt)
+            open(fp,'w',encoding='utf-8').write(txt)
+            add_hash('assets/css/'+fn)
+
+    # 3. Hash JS files (search-index.js, v2.js, v2-3d.js, mini-rov*.js)
+    jdir=os.path.join(adir,'js')
+    if os.path.exists(jdir):
+        for fn in os.listdir(jdir):
+            if not fn.endswith('.js'): continue
+            add_hash('assets/js/'+fn)
+
+    # 4. Rewrite all HTML files with exact asset hashes
+    keys=sorted(hmap.keys(),key=len,reverse=True)
+    rx=re.compile(r'(?<![A-Za-z0-9_-])('+'|'.join(re.escape(k) for k in keys)+r')(?![A-Za-z0-9_./-])')
+    html_files=[os.path.join(OUT,fn) for fn in os.listdir(OUT) if fn.endswith('.html')]
+    pdir=os.path.join(OUT,'products')
+    if os.path.exists(pdir):
+        html_files+=[os.path.join(pdir,fn) for fn in os.listdir(pdir) if fn.endswith('.html')]
+    for hf in html_files:
+        ht=open(hf,encoding='utf-8').read()
+        ht=rx.sub(lambda m:hmap[m.group(1)],ht)
+        open(hf,'w',encoding='utf-8').write(ht)
+
+    # 5. Rename asset files on disk to hashed names
+    for old_rel,new_rel in hmap.items():
+        if old_rel==new_rel: continue
+        op=os.path.join(OUT,old_rel); np=os.path.join(OUT,new_rel)
+        if os.path.exists(np): os.remove(np)
+        os.replace(op,np)
+    return len(hmap)
+
+nh=rehash_assets()
+print('ok', len(ALLP),'products', SECTORS, 'hashed', nh, 'assets')
