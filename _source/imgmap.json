@@ -231,22 +231,6 @@
     "sm": "879af1a8-452b-4fa5-9a74-618b7e58a7ed-800.webp",
     "alpha": false
   },
-  "office-trip.jpg": {
-    "base": "office-trip",
-    "fb": "jpg",
-    "w": 1280,
-    "h": 960,
-    "sm": "office-trip-800.webp",
-    "alpha": false
-  },
-  "msp03025-e-1.jpg": {
-    "base": "msp03025-e-1",
-    "fb": "jpg",
-    "w": 1600,
-    "h": 1747,
-    "sm": "msp03025-e-1-800.webp",
-    "alpha": false
-  },
   "trip-2.jpg": {
     "base": "trip-2",
     "fb": "jpg",
@@ -255,28 +239,12 @@
     "sm": "trip-2-800.webp",
     "alpha": false
   },
-  "life-mipl-office-trip.jpg": {
-    "base": "life-mipl-office-trip",
-    "fb": "jpg",
-    "w": 1280,
-    "h": 784,
-    "sm": "life-mipl-office-trip-800.webp",
-    "alpha": false
-  },
   "life-mipl-celebration-with-entier-team.jpg": {
     "base": "life-mipl-celebration-with-entier-team",
     "fb": "jpg",
     "w": 1600,
     "h": 693,
     "sm": "life-mipl-celebration-with-entier-team-800.webp",
-    "alpha": false
-  },
-  "01f3fac9-79d3-4915-8018-635424622039.jpg": {
-    "base": "01f3fac9-79d3-4915-8018-635424622039",
-    "fb": "jpg",
-    "w": 1600,
-    "h": 2133,
-    "sm": "01f3fac9-79d3-4915-8018-635424622039-800.webp",
     "alpha": false
   },
   "minirov.jpg": {
@@ -783,86 +751,6 @@
     "sm": null,
     "alpha": true
   },
-  "client/client-img-16.png": {
-    "base": "client/client-img-16",
-    "fb": "png",
-    "w": 148,
-    "h": 200,
-    "sm": null,
-    "alpha": true
-  },
-  "client/client-img-17.png": {
-    "base": "client/client-img-17",
-    "fb": "png",
-    "w": 155,
-    "h": 200,
-    "sm": null,
-    "alpha": true
-  },
-  "client/client-img-18.png": {
-    "base": "client/client-img-18",
-    "fb": "png",
-    "w": 176,
-    "h": 200,
-    "sm": null,
-    "alpha": true
-  },
-  "client/client-img-19.png": {
-    "base": "client/client-img-19",
-    "fb": "png",
-    "w": 152,
-    "h": 200,
-    "sm": null,
-    "alpha": true
-  },
-  "client/client-img-20.jpg": {
-    "base": "client/client-img-20",
-    "fb": "jpg",
-    "w": 280,
-    "h": 163,
-    "sm": null,
-    "alpha": true
-  },
-  "client/client-img-21.png": {
-    "base": "client/client-img-21",
-    "fb": "png",
-    "w": 200,
-    "h": 200,
-    "sm": null,
-    "alpha": true
-  },
-  "client/client-img-22.jpg": {
-    "base": "client/client-img-22",
-    "fb": "jpg",
-    "w": 200,
-    "h": 200,
-    "sm": null,
-    "alpha": true
-  },
-  "client/client-img-23.jpg": {
-    "base": "client/client-img-23",
-    "fb": "jpg",
-    "w": 280,
-    "h": 151,
-    "sm": null,
-    "alpha": true
-  },
-  "client/client-img-24.png": {
-    "base": "client/client-img-24",
-    "fb": "png",
-    "w": 154,
-    "h": 200,
-    "sm": null,
-    "alpha": true
-  },
-  "client/client-img-25.jpg": {
-    "base": "client/client-img-25",
-    "fb": "jpg",
-    "w": 206,
-    "h": 200,
-    "sm": null,
-    "alpha": true
-  },
   "ai-technology.jpeg": {
     "base": "ai-technology",
     "fb": "jpg",
@@ -942,14 +830,6 @@
     "h": 556,
     "sm": "drone-banner-800.webp",
     "alpha": false
-  },
-  "drone-banner.png": {
-    "base": "drone-banner",
-    "fb": "png",
-    "w": 1024,
-    "h": 1024,
-    "sm": "drone-banner-800.webp",
-    "alpha": true
   },
   "dockcleaning-robot.png": {
     "base": "dockcleaning-robot",
@@ -1293,6 +1173,214 @@
     "w": 1600,
     "h": 901,
     "sm": "about-us-img-800.webp",
+    "alpha": false
+  },
+  "drones/nano-fly-x.png": {
+    "base": "drones/nano-fly-x",
+    "fb": "png",
+    "w": 972,
+    "h": 861,
+    "sm": "drones/nano-fly-x-800.webp",
+    "alpha": true
+  },
+  "clients-hero-21x9.webp": {
+    "base": "clients-hero",
+    "fb": "jpg",
+    "w": 2400,
+    "h": 1028,
+    "sm": "clients-hero-1200.webp",
+    "alpha": false
+  },
+  "about-hero-21x9.webp": {
+    "base": "about-hero",
+    "fb": "jpg",
+    "w": 2400,
+    "h": 1028,
+    "sm": "about-hero-1200.webp",
+    "alpha": false
+  },
+  "ba-workshop.webp": {
+    "base": "ba-workshop",
+    "fb": "jpg",
+    "w": 1200,
+    "h": 600,
+    "sm": "ba-workshop-800.webp",
+    "alpha": false
+  },
+  "ba-field.webp": {
+    "base": "ba-field",
+    "fb": "jpg",
+    "w": 1200,
+    "h": 600,
+    "sm": "ba-field-800.webp",
+    "alpha": false
+  },
+  "client/client-img-16.png": {
+    "base": "client/client-img-16",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-17.png": {
+    "base": "client/client-img-17",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-18.png": {
+    "base": "client/client-img-18",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-19.png": {
+    "base": "client/client-img-19",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-20.png": {
+    "base": "client/client-img-20",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-21.png": {
+    "base": "client/client-img-21",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-22.png": {
+    "base": "client/client-img-22",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-23.png": {
+    "base": "client/client-img-23",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-24.png": {
+    "base": "client/client-img-24",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-25.png": {
+    "base": "client/client-img-25",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "posters/automation-gwalior.jpg": {
+    "base": "posters/automation-gwalior",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 720,
+    "sm": "posters/automation-gwalior-720.webp",
+    "alpha": false
+  },
+  "posters/drone-video.jpg": {
+    "base": "posters/drone-video",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 720,
+    "sm": "posters/drone-video-720.webp",
+    "alpha": false
+  },
+  "posters/fire-fighting.jpg": {
+    "base": "posters/fire-fighting",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 720,
+    "sm": "posters/fire-fighting-720.webp",
+    "alpha": false
+  },
+  "posters/mr-in-combat.jpg": {
+    "base": "posters/mr-in-combat",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 720,
+    "sm": "posters/mr-in-combat-720.webp",
+    "alpha": false
+  },
+  "posters/ndt-robot.jpg": {
+    "base": "posters/ndt-robot",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 720,
+    "sm": "posters/ndt-robot-720.webp",
+    "alpha": false
+  },
+  "posters/trinetra-robot.jpg": {
+    "base": "posters/trinetra-robot",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 720,
+    "sm": "posters/trinetra-robot-720.webp",
+    "alpha": false
+  },
+  "posters/vigilbot-robot.jpg": {
+    "base": "posters/vigilbot-robot",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 720,
+    "sm": "posters/vigilbot-robot-720.webp",
+    "alpha": false
+  },
+  "posters/vr-based-drone.jpg": {
+    "base": "posters/vr-based-drone",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 720,
+    "sm": "posters/vr-based-drone-720.webp",
+    "alpha": false
+  },
+  "posters/vr-forensic.jpg": {
+    "base": "posters/vr-forensic",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 720,
+    "sm": "posters/vr-forensic-720.webp",
+    "alpha": false
+  },
+  "posters/vr-railway.jpg": {
+    "base": "posters/vr-railway",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 720,
+    "sm": "posters/vr-railway-720.webp",
+    "alpha": false
+  },
+  "careers-hero-21x9.webp": {
+    "base": "careers-hero",
+    "fb": "jpg",
+    "w": 2400,
+    "h": 1028,
+    "sm": "careers-hero-1200.webp",
     "alpha": false
   }
 }

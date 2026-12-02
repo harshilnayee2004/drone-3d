@@ -13,17 +13,22 @@ function load(src){return new Promise(function(res,rej){var s=d.createElement('s
 function three(){ if(!loading){S.status='loading'; loading=load('three.min.js').then(function(){return load('SVGLoader.js')}).then(function(){S.status='loaded'})} return loading }
 var mouse={x:0,y:0}; W.addEventListener('pointermove',function(e){mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1},{passive:true});
 
-function scene(el,name,setup){
-  var THREE=W.THREE, r=new THREE.WebGLRenderer({antialias:!MOB,alpha:true,powerPreference:'low-power'});
-  r.setPixelRatio(Math.min(W.devicePixelRatio||1,MOB?1.25:1.75)); el.appendChild(r.domElement); r.domElement.setAttribute('aria-hidden','true');
+function scene(el,name,setup,onDemand){
+  var THREE=W.THREE, r=new THREE.WebGLRenderer({antialias:false,alpha:true,powerPreference:'low-power'});
+  r.setPixelRatio(Math.min(W.devicePixelRatio||1,1.25)); el.appendChild(r.domElement); r.domElement.setAttribute('aria-hidden','true');
   var sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(35,1,1,5000), tick=setup(THREE,sc,cam,r);
-  function size(){var w=el.clientWidth||1,h=el.clientHeight||1;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  function size(){var w=el.clientWidth||1,h=el.clientHeight||1;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();r.render(sc,cam)}
   size(); if(W.ResizeObserver) new ResizeObserver(size).observe(el); else W.addEventListener('resize',size);
-  var on=false,raf=0,t0=performance.now(); S.frames[name]=0;
-  function loop(now){ if(!on)return; tick((now-t0)/1000); r.render(sc,cam); S.frames[name]++; raf=requestAnimationFrame(loop) }
+  var on=false,raf=0,t0=performance.now(),until=onDemand?t0+1200:Infinity; S.frames[name]=0;
+  function loop(now){
+    if(!on)return;
+    if(onDemand && now>until){ set(false); return }
+    tick((now-t0)/1000); r.render(sc,cam); S.frames[name]++; raf=requestAnimationFrame(loop);
+  }
   function set(v){ if(v===on)return; on=v; S[name+'Running']=v; if(v)raf=requestAnimationFrame(loop); else cancelAnimationFrame(raf) }
-  var vis=false; new IntersectionObserver(function(en){vis=en[0].isIntersecting;set(vis&&!d.hidden)},{rootMargin:'100px'}).observe(el);
-  d.addEventListener('visibilitychange',function(){set(vis&&!d.hidden)});
+  var vis=false; new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis&&onDemand)until=Math.max(until,performance.now()+1200);set(vis&&!d.hidden&&(!onDemand||performance.now()<=until))},{rootMargin:'100px'}).observe(el);
+  d.addEventListener('visibilitychange',function(){set(vis&&!d.hidden&&(!onDemand||performance.now()<=until))});
+  if(onDemand){ W.addEventListener('pointermove',function(){ until=performance.now()+8000; if(vis&&!d.hidden)set(true) },{passive:true}) }
   r.render(sc,cam);
 }
 
@@ -35,15 +40,15 @@ function logo(el){
     var data=new THREE.SVGLoader().parse('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'">'+parts+'</svg>');
     var g=new THREE.Group(), mats={};
     data.paths.forEach(function(path){ var hex=path.color.getHexString(); var m=mats[hex]||(mats[hex]=new THREE.MeshStandardMaterial({color:path.color,metalness:.35,roughness:.32,side:THREE.DoubleSide}));
-      THREE.SVGLoader.createShapes(path).forEach(function(sh){ var geo=new THREE.ExtrudeGeometry(sh,{depth:34,bevelEnabled:true,bevelThickness:4,bevelSize:2.5,bevelSegments:MOB?1:3,curveSegments:MOB?6:12}); g.add(new THREE.Mesh(geo,m)) }) });
+      THREE.SVGLoader.createShapes(path).forEach(function(sh){ var geo=new THREE.ExtrudeGeometry(sh,{depth:34,bevelEnabled:true,bevelThickness:4,bevelSize:2.5,bevelSegments:1,curveSegments:6}); g.add(new THREE.Mesh(geo,m)) }) });
     g.scale.y=-1; var box=new THREE.Box3().setFromObject(g), c=box.getCenter(new THREE.Vector3()); g.children.forEach(function(m){m.position.sub(new THREE.Vector3(c.x,-c.y,c.z))});
     var piv=new THREE.Group(); piv.add(g); sc.add(piv);
     var sz=box.getSize(new THREE.Vector3()); cam.position.set(0,0,Math.max(sz.x,sz.y)*2.15); cam.lookAt(0,0,0);
     sc.add(new THREE.AmbientLight(0xffffff,.55)); var k=new THREE.DirectionalLight(0xffffff,1.1); k.position.set(300,400,600); sc.add(k);
     var rim=new THREE.PointLight(0xdd2a1b,1.4,2400); rim.position.set(-500,-200,300); sc.add(rim); var fill=new THREE.PointLight(0x7f6bff,.9,2400); fill.position.set(500,200,-300); sc.add(fill);
     el.classList.add('ready'); S.logo=true; var ry=0,rx=0;
-    return function(t){ var ty=(MOB?Math.sin(t*.6)*.5:mouse.x*.65)+Math.sin(t*.4)*.18, tx=(MOB?0:mouse.y*.35)+Math.sin(t*.7)*.05; ry+=(ty-ry)*.06; rx+=(tx-rx)*.06; piv.rotation.set(rx,ry,0); piv.position.y=Math.sin(t*1.1)*6 };
-  });
+    return function(t){ var ty=(MOB?Math.sin(t*.6)*.5:mouse.x*.65)+Math.sin(t*.4)*.18, tx=(MOB?0:mouse.y*.35)+Math.sin(t*.7)*.05; ry+=(ty-ry)*.08; rx+=(tx-rx)*.08; piv.rotation.set(rx,ry,0); piv.position.y=Math.sin(t*1.1)*6 };
+  },true);
 }
 function particles(el){
   scene(el,'particles',function(THREE,sc,cam){

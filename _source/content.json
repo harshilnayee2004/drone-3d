@@ -106,7 +106,7 @@
     },
     {
       "name": "Munitions India Limited",
-      "logo": "client/client-img-20.jpg"
+      "logo": "client/client-img-20.png"
     },
     {
       "name": "DRDE Gwalior",
@@ -114,11 +114,11 @@
     },
     {
       "name": "DMSRDE",
-      "logo": "client/client-img-22.jpg"
+      "logo": "client/client-img-22.png"
     },
     {
       "name": "Petronet MHB Limited",
-      "logo": "client/client-img-23.jpg"
+      "logo": "client/client-img-23.png"
     },
     {
       "name": "Nagpur Airport (MIHAN)",
@@ -126,7 +126,7 @@
     },
     {
       "name": "EME School",
-      "logo": "client/client-img-25.jpg"
+      "logo": "client/client-img-25.png"
     },
     {
       "name": "Department of Fisheries",
@@ -227,7 +227,7 @@
     {
       "year": 2024,
       "title": "Installation and commissioning of AI Based Remote Quality Inspection & Monitoring System for Indian Army, Murshidabad",
-      "image": "ai-based-system.jpg"
+      "image": "qualitysystem.png"
     },
     {
       "year": 2023,
@@ -245,28 +245,12 @@
       "image": "879af1a8-452b-4fa5-9a74-618b7e58a7ed.jpg"
     },
     {
-      "title": "Office trip to Kerala",
-      "image": "office-trip.jpg"
-    },
-    {
-      "title": "Life @ MIPL",
-      "image": "msp03025-e-1.jpg"
-    },
-    {
       "title": "Life @ MIPL – trip",
       "image": "trip-2.jpg"
     },
     {
-      "title": "Life @ MIPL – office trip",
-      "image": "life-mipl-office-trip.jpg"
-    },
-    {
       "title": "Celebration with entire team",
       "image": "life-mipl-celebration-with-entier-team.jpg"
-    },
-    {
-      "title": "Life @ MIPL",
-      "image": "01f3fac9-79d3-4915-8018-635424622039.jpg"
     },
     {
       "title": "Engineering team with robotic platform",
@@ -347,13 +331,16 @@
       "products": [
         {
           "id": "nano-fly-x",
+          "short": "NANO FLY X",
           "name": "NANO FLY X — Rapid Deployable Compact Drone",
-          "description": "A rapid deployable compact drone and Virtual Reality-based tactical platform engineered for police and municipal operations in congested zones, narrow lanes, and GPS-denied pockets.",
+          "description": "A rapid deployable compact quadcopter drone and Virtual Reality-based tactical platform engineered for police and municipal operations in congested zones, narrow lanes, and GPS-denied pockets.",
           "images": [
-            "drone-banner.jpg",
-            "drone-banner.png"
+            "drones/nano-fly-x.png"
           ],
+          "contain_img": true,
           "video": "drone-video.mp4",
+          "poster": "posters/drone-video.jpg",
+          "kw_extra": "nano quadcopter tactical UAV",
           "useCases": [
             "Building entry before SWAT deployment",
             "Surveillance in narrow lanes & congested markets",
@@ -364,12 +351,13 @@
         },
         {
           "id": "kamikaze-drone",
+          "short": "Kamikaze Drone",
           "name": "Kamikaze Drone (Indian Army)",
           "description": "Indigenous tactical unmanned aerial system developed for the Indian Army for precision defence deployment.",
-          "images": [
-            "drone-banner.png",
-            "tank.png"
-          ],
+          "images": [],
+          "coming": true,
+          "coming_slug": "assets/img/drones/kamikaze-drone.webp",
+          "kw_extra": "kamikaze tactical UAV",
           "useCases": [
             "Defence tactical aerial missions for the Indian Army",
             "Rapid field deployment in operational zones"
@@ -377,11 +365,12 @@
         },
         {
           "id": "drone-payload-15kg",
+          "short": "1.5 kg Payload",
           "name": "1.5 kg Payload System for Drone",
           "description": "Modular 1.5 kg aerial payload system engineered for unmanned aerial vehicles supporting Indian Army field requirements.",
-          "images": [
-            "drone-banner.jpg"
-          ],
+          "images": [],
+          "coming": true,
+          "coming_slug": "assets/img/drones/drone-payload-15kg.webp",
           "specs": [
             "Rated payload capacity: 1.5 kg",
             "Designed for integration with Indian Army UAV platforms"
@@ -389,12 +378,15 @@
         },
         {
           "id": "drone-training-simulator",
+          "short": "Drone Simulator",
           "name": "Drone Training Simulator System",
           "description": "Immersive virtual training system for drone piloting, mission planning, take-off, landing, navigation, and component inspection without operational risk.",
           "images": [
-            "drone-banner.jpg"
+            "posters/vr-based-drone.jpg"
           ],
           "video": "vr-based-drone.mp4",
+          "poster": "posters/vr-based-drone.jpg",
+          "contain_vid": true,
           "features": [
             {
               "title": "Flight Simulation",
@@ -412,12 +404,16 @@
         },
         {
           "id": "vr-drone-flying-suite",
+          "short": "VR Flight Suite",
           "name": "VR Drone Flying Training Suite",
           "description": "Full Virtual Reality drone flying suite built for the Indian Army to train operators in flight control, navigation, and mission rehearsal.",
           "images": [
-            "drone-banner.png"
+            "posters/vr-based-drone.jpg"
           ],
           "video": "vr-based-drone.mp4",
+          "poster": "posters/vr-based-drone.jpg",
+          "contain_vid": true,
+          "kw_extra": "quadcopter pilot training simulator",
           "useCases": [
             "Indian Army UAV pilot onboarding and flight proficiency",
             "Risk-free tactical mission planning and rehearsal"
@@ -425,11 +421,12 @@
         },
         {
           "id": "mr-headset-drone-sim",
+          "short": "MR Headset",
           "name": "MR Headset for Drone Training Simulator",
           "description": "Mixed Reality headset integration for the MIPL Drone Training Simulator, blending physical controller feedback with virtual flight environments for the Indian Army.",
-          "images": [
-            "drone-banner.jpg"
-          ],
+          "images": [],
+          "coming": true,
+          "coming_slug": "assets/img/drones/mr-headset-drone-sim.webp",
           "useCases": [
             "Hands-on controller ergonomics inside simulated airspace",
             "Mixed reality tactical drone operation drills"
@@ -437,11 +434,12 @@
         },
         {
           "id": "instructor-console-drone",
+          "short": "Instructor Console",
           "name": "Instructor Console for Drone Training and Trainee Assessment",
           "description": "Dedicated instructor control and analytics console built for the Indian Army to configure scenarios and assess trainee flight performance in real time.",
-          "images": [
-            "drone-banner.png"
-          ],
+          "images": [],
+          "coming": true,
+          "coming_slug": "assets/img/drones/instructor-console-drone.webp",
           "features": [
             {
               "title": "Scenario Control",
@@ -477,7 +475,8 @@
             "Front and rear cameras for real-time situational awareness",
             "Modular mounts for disruptor, RTVS, lifting bracket and shotgun",
             "Operating temperature –15°C to +55°C"
-          ]
+          ],
+          "short": "MiniROV"
         },
         {
           "id": "vigilbot",
@@ -493,7 +492,9 @@
             "Intelligent alarms for unauthorized movement and breaches",
             "User-friendly dashboard for monitoring and control"
           ],
-          "video": "vigilbot-robot.mp4"
+          "video": "vigilbot-robot.mp4",
+          "short": "VIGILBOT",
+          "poster": "posters/vigilbot-robot.jpg"
         },
         {
           "id": "cbrne-robots",
@@ -524,7 +525,8 @@
             "Decontamination of floor, tools & equipment inside a hot cell",
             "Decontamination of rescue aircraft and their cockpit control electronics",
             "Portable decontamination spray/bath for operators after work in radiation-prone zones"
-          ]
+          ],
+          "short": "CBRNE Robots"
         },
         {
           "id": "vr-controlled-robots",
@@ -557,7 +559,9 @@
             "VR-based training and education for industries, excellence centres and colleges",
             "Showcasing capabilities at exhibitions and trade shows"
           ],
-          "video": "trinetra-robot.mp4"
+          "video": "trinetra-robot.mp4",
+          "short": "VR Robots",
+          "poster": "posters/trinetra-robot.jpg"
         },
         {
           "id": "ndt-robots",
@@ -597,14 +601,15 @@
             "Ultrasonic NDT",
             "Eddy current NDT of vessels, structures, pipes & tubes"
           ],
-          "video": "ndt-robot.mp4"
+          "video": "ndt-robot.mp4",
+          "short": "NDT Robots",
+          "poster": "posters/ndt-robot.jpg"
         },
         {
           "id": "firefighting-robot",
           "name": "Firefighting Robot",
           "description": "Robots that assist in extinguishing fires in dangerous or inaccessible areas, supporting suppression and search and rescue.",
           "images": [
-            "dockcleaning-robot.png",
             "firefighting-robot.png",
             "Fire-fight-1-1536x1021.jpg"
           ],
@@ -634,7 +639,8 @@
             "Hazardous material handling",
             "Remote monitoring",
             "Post-fire structural inspections"
-          ]
+          ],
+          "short": "Firefighting"
         },
         {
           "id": "underwater-rov",
@@ -679,15 +685,15 @@
             "Search & rescue and covert surveillance (disaster management, fire departments, law enforcement)",
             "Sump, cooling water channel, wastewater, desalination and reservoir inspection",
             "Dams, ports & bridges: piers, piles, riverbed profiling, dam gate, upstream wall, reservoir bathymetry, jetty & breakwater, under-berth inspection"
-          ]
+          ],
+          "short": "Underwater ROV"
         },
         {
           "id": "dock-cleaning-robot",
           "name": "Multi-terrain Dock Cleaning Robot (Indian Navy)",
           "description": "Remotely operated multipurpose dock cleaning and fire-suppression robotic platform built for the Indian Navy and high-risk maritime or industrial zones.",
           "images": [
-            "dockcleaning-robot.png",
-            "firefighting-robot.png"
+            "dockcleaning-robot.png"
           ],
           "specs": [
             "Remote operation range up to 400 m",
@@ -698,30 +704,33 @@
           "useCases": [
             "Multi-terrain naval dock cleaning and washdown (Indian Navy)",
             "Industrial park, chemical storage and urban fire response"
-          ]
+          ],
+          "short": "Dock cleaning"
         },
         {
           "id": "negative-pressure-robot",
           "name": "Negative Pressure Based Robot for Inspection (BARC)",
           "description": "Specialized negative-pressure inspection robotic platform designed and supplied for Bhabha Atomic Research Centre (BARC) nuclear facilities.",
-          "images": [
-            "nuclear-decontamination-robot.png"
-          ],
+          "images": [],
           "useCases": [
             "Remote inspection inside nuclear containment and radiation zones at BARC"
-          ]
+          ],
+          "short": "Negative Pressure",
+          "coming": true,
+          "coming_slug": "assets/img/robotics/negative-pressure-robot.webp"
         },
         {
           "id": "mobile-cleaning-radiation-robot",
           "name": "Mobile Cleaning Robot under Radiation Environment (BARC)",
           "description": "Mobile decontamination and cleaning robot engineered for Bhabha Atomic Research Centre (BARC) to clean radioactive floors and equipment using radiation-resistant materials and in-house Pan-Tilt camera control.",
-          "images": [
-            "nuclear-decontamination-robot.png"
-          ],
+          "images": [],
           "useCases": [
             "Decontamination of floors, tools and equipment in BARC radiation zones",
             "Remote cleaning without exposing personnel to radiation"
-          ]
+          ],
+          "short": "Mobile Cleaning",
+          "coming": true,
+          "coming_slug": "assets/img/robotics/mobile-cleaning-radiation-robot.webp"
         },
         {
           "id": "sliding-suction-crawler",
@@ -733,7 +742,8 @@
           ],
           "useCases": [
             "Vertical surface and storage tank / structure traversal at BARC"
-          ]
+          ],
+          "short": "Suction Crawler"
         },
         {
           "id": "igcar-ndt-robots",
@@ -747,7 +757,9 @@
           "useCases": [
             "Ultrasonic & remote visual Non-Destructive Testing at IGCAR",
             "Pipeline, vessel and reactor component inspection"
-          ]
+          ],
+          "short": "IGCAR NDT",
+          "poster": "posters/ndt-robot.jpg"
         },
         {
           "id": "nbc-chemical-test-robot",
@@ -770,7 +782,9 @@
               "title": "Operator Safety",
               "text": "Minimal human intervention during hazardous chemical warfare agent testing."
             }
-          ]
+          ],
+          "short": "NBC Test Robot",
+          "poster": "posters/automation-gwalior.jpg"
         }
       ]
     },
@@ -804,7 +818,8 @@
               "title": "Ease of Use",
               "text": "Intuitive interfaces for emergency teams."
             }
-          ]
+          ],
+          "short": "EOD Robot"
         },
         {
           "id": "telescopic-manipulator",
@@ -833,7 +848,8 @@
             "Optional L-shaped, teethed and straight jaws",
             "Adjustable shoulder strap for use in a bomb suit",
             "Aluminium, stainless steel and carbon fibre construction"
-          ]
+          ],
+          "short": "Manipulator"
         },
         {
           "id": "crot",
@@ -842,7 +858,8 @@
           "images": [
             "crot-system.png",
             "CROT.png"
-          ]
+          ],
+          "short": "CROT"
         }
       ]
     },
@@ -872,7 +889,9 @@
               "title": "Real-Time Analytics & Zero Ammo",
               "text": "Measures marksmanship improvement with zero live ammunition cost."
             }
-          ]
+          ],
+          "short": "MR Combat",
+          "poster": "posters/mr-in-combat.jpg"
         },
         {
           "id": "vr-convoy-route",
@@ -895,7 +914,8 @@
               "title": "AI Performance Evaluation",
               "text": "Tracks driving behavior, safety compliance and reaction time."
             }
-          ]
+          ],
+          "short": "Convoy VR"
         },
         {
           "id": "vr-hhti-eme",
@@ -917,7 +937,8 @@
               "title": "Step-by-Step Operation",
               "text": "Safe repetition of critical HHTI and LRF procedures without live hardware wear."
             }
-          ]
+          ],
+          "short": "HHTI Aid"
         },
         {
           "id": "vr-forensics-nfsu",
@@ -932,7 +953,9 @@
             "AR-VR Digital Forensic training module for NFSU",
             "AR-VR Road Accident investigation and reconstruction module",
             "Cybercrime, homicide, burglary and poisoning scenario models"
-          ]
+          ],
+          "short": "Forensics VR",
+          "poster": "posters/vr-forensic.jpg"
         },
         {
           "id": "virtual-tour-nift",
@@ -944,7 +967,8 @@
           "useCases": [
             "Interactive 360° video walkthroughs and virtual campus tours for NIFT",
             "Remote facility orientation via VR headset or web browser"
-          ]
+          ],
+          "short": "Virtual Tour"
         },
         {
           "id": "vr-fire-safety-petronet",
@@ -957,7 +981,9 @@
           "useCases": [
             "Fire safety and emergency response drills for Petronet MHB Limited",
             "Digital twin environments for industrial plants, LPG storage and public buildings"
-          ]
+          ],
+          "short": "Fire Safety VR",
+          "poster": "posters/fire-fighting.jpg"
         },
         {
           "id": "vr-train-maintenance",
@@ -977,7 +1003,9 @@
               "title": "Performance Analytics",
               "text": "Tracks procedural accuracy and reduces dependency on physical maintenance tools."
             }
-          ]
+          ],
+          "short": "Train Maint VR",
+          "poster": "posters/vr-railway.jpg"
         },
         {
           "id": "vr-nuclear",
@@ -990,7 +1018,8 @@
             "Maintenance training of Steam Turbines and Generators",
             "Emergency Response Drills Simulation",
             "Simulations for operations of pumps, valves and radiation monitoring equipment"
-          ]
+          ],
+          "short": "Nuclear VR"
         },
         {
           "id": "vr-education",
@@ -1003,7 +1032,8 @@
             "Machine modules for in-depth understanding of machinery functions",
             "Experiment simulations for safe scientific exploration",
             "Industrial environments for virtual tours of operational facilities"
-          ]
+          ],
+          "short": "Education VR"
         },
         {
           "id": "vr-logistics",
@@ -1011,7 +1041,8 @@
           "description": "Immersive VR for storage and inventory optimization, from fire safety in LPG cylinder storage to first-in-first-out for dry ration supplies, with training on stacking, rotation and emergency response in a virtual warehouse.",
           "images": [
             "VR-simulation-photos-1.jpeg"
-          ]
+          ],
+          "short": "Logistics VR"
         },
         {
           "id": "vr-oil-gas",
@@ -1023,7 +1054,8 @@
           "useCases": [
             "Equipment MRO",
             "Safety procedures and disaster management training"
-          ]
+          ],
+          "short": "Oil & Gas VR"
         },
         {
           "id": "vr-defence",
@@ -1038,7 +1070,8 @@
             "Emergency Response and Medical Training",
             "Disaster Management",
             "Equipment MRO"
-          ]
+          ],
+          "short": "Defence VR"
         }
       ],
       "why": [
@@ -1088,7 +1121,8 @@
               "title": "Command Centre Alerts",
               "text": "Instant alerts for suspicious movement and unauthorized access."
             }
-          ]
+          ],
+          "short": "Divyachakshu"
         },
         {
           "id": "ai-surveillance-detection",
@@ -1107,7 +1141,8 @@
           "useCases": [
             "Perimeter and high-altitude border surveillance (Indian Army)",
             "Smart dashcam municipal monitoring (potholes, damaged lights, encroachments, smoke/fire alerts)"
-          ]
+          ],
+          "short": "Surveillance"
         },
         {
           "id": "ai-rdas",
@@ -1132,7 +1167,8 @@
               "title": "Pan-Zonal Deployment",
               "text": "Operating at Central (Pune & Bhusaval), Northern, Eastern, South Eastern and North Eastern Railways."
             }
-          ]
+          ],
+          "short": "RDAS"
         },
         {
           "id": "ai-quality-inspection",
@@ -1155,7 +1191,8 @@
               "title": "Audit Trail & Smart Analytics",
               "text": "Generates digital inspection reports and traceable audit logs."
             }
-          ]
+          ],
+          "short": "Quality Insp"
         },
         {
           "id": "ai-ppe-monitoring",
@@ -1173,7 +1210,8 @@
               "title": "Instant Violation Alerts",
               "text": "Triggers compliance alerts and workplace safety analytics over existing CCTV cameras."
             }
-          ]
+          ],
+          "short": "PPE Monitor"
         },
         {
           "id": "accident-prevention",
@@ -1225,7 +1263,8 @@
               "title": "Buzzer tunes",
               "text": "Change based on sleepiness alert; also warns against anti-infrared glasses."
             }
-          ]
+          ],
+          "short": "Accident Prev"
         },
         {
           "id": "predictive-maintenance",
@@ -1257,7 +1296,8 @@
             "Predictive Maintenance system for Metro Rail Equipment",
             "Predictive Maintenance system for Armored Vehicles",
             "Predictive Maintenance of mining equipment"
-          ]
+          ],
+          "short": "Predictive"
         }
       ]
     },
@@ -1270,9 +1310,7 @@
           "name": "Vitality & Distress Detection System",
           "description": "For the Military, Police, ATS, NSG, NDRF and Special Operation teams: identifies bullet impacts with real-time display of health, threats and location.",
           "images": [
-            "Vitality-distress-Detection-system-IoBT.png",
-            "iobt-system.jpg",
-            "iobt-collage.jpg"
+            "Vitality-distress-Detection-system-IoBT.png"
           ],
           "specs": [
             "Feedback on bullet impact and injury location, blood type and geolocation",
@@ -1281,7 +1319,9 @@
             "Operating range –40 °C to 60 °C",
             "Weight 300 g",
             "AES-128 encryption"
-          ]
+          ],
+          "short": "Vitality & Distress",
+          "contain_img": true
         },
         {
           "id": "health-monitoring",
@@ -1289,8 +1329,7 @@
           "description": "Developed with DMSRDE: integration of physiological sensors for real-time health monitoring inside ballistic bullet-proof jackets. Transfers heart rate, pulse, SpO2, body temperature and impact telemetry to base stations without internet or GSM across ~6 km range.",
           "images": [
             "iobt-collage.jpg",
-            "iobt-system.jpg",
-            "Vitality-distress-Detection-system-IoBT.png"
+            "iobt-system.jpg"
           ],
           "specs": [
             "Physiological monitoring: heart rate, pulse, SpO2 and body temperature inside BPJ (DMSRDE)",
@@ -1298,7 +1337,8 @@
             "RF communication range up to 5-6 km in woods, industrial or urban terrain without GSM/internet",
             "More than 10 hours continuous operation; < 300 g lightweight wearable unit",
             "Operating temperature -40 °C to +60 °C; AES-128 encrypted link"
-          ]
+          ],
+          "short": "Smart Health"
         }
       ]
     },
@@ -1328,7 +1368,8 @@
               "title": "Easy Integration",
               "text": "Integrates with existing reactor control systems."
             }
-          ]
+          ],
+          "short": "Shut-off Rod"
         },
         {
           "id": "melter-automation",
@@ -1343,7 +1384,8 @@
               "title": "Reliability",
               "text": "Redundancy and fail-safes for continuous operation."
             }
-          ]
+          ],
+          "short": "Melter Auto"
         },
         {
           "id": "real-time-data-logger",
@@ -1355,7 +1397,8 @@
           ],
           "useCases": [
             "Continuous process parameter acquisition and fault logging at BARC"
-          ]
+          ],
+          "short": "Data Logger"
         }
       ]
     },
@@ -1386,7 +1429,8 @@
               "title": "Durability & Safety",
               "text": "Meets nuclear safety regulations and ASME / industrial standards."
             }
-          ]
+          ],
+          "short": "Melter"
         },
         {
           "id": "ingot-unloading",
@@ -1406,7 +1450,8 @@
               "title": "Vertical Heating System",
               "text": "Reaches up to 530 °C to loosen stuck ingots."
             }
-          ]
+          ],
+          "short": "Ingot Unload"
         },
         {
           "id": "basket-storage",
@@ -1430,7 +1475,8 @@
               "title": "Durability & Safety",
               "text": "Meets nuclear safety regulations and ASME / industrial standards."
             }
-          ]
+          ],
+          "short": "Basket Storage"
         }
       ],
       "why": [
@@ -1465,19 +1511,50 @@
   ],
   "certificates": [
     {
-      "title": "ISO 9001:2015 — Quality Management",
-      "year": "2015",
+      "title": "ISO 9001:2015 · Quality management",
       "image": "certificate-1.jpeg"
     },
     {
-      "title": "ISO/IEC 20000-1:2018 — IT Service Management",
-      "year": "2018",
+      "title": "ISO/IEC 20000-1:2018 · IT service management",
       "image": "certificate-2.jpg"
     },
     {
-      "title": "ISO/IEC 27001:2022 — Information Security",
-      "year": "2022",
+      "title": "ISO/IEC 27001:2022 · Information security",
       "image": "certificate-3.jpg"
+    }
+  ],
+  "careersGallery": [
+    {
+      "title": "Showcasing defence solutions at Sapt Shakti Expo",
+      "image": "sapt-shakti-expo.jpeg"
+    },
+    {
+      "title": "Presenting indigenous technology at East Tech Expo",
+      "image": "east-tech-expo.jpeg"
+    },
+    {
+      "title": "Field demonstration with Tamil Nadu Commando Force",
+      "image": "Training-Demonstartion-@-Tamilnadu-Commado-Force-1536x864.jpg"
+    },
+    {
+      "title": "Demonstrating forensic VR modules at NFSU Tripura",
+      "image": "nfsu-tripura.jpg"
+    },
+    {
+      "title": "VR Lab commissioning at Indian Naval Academy, Ezhimala",
+      "image": "indian-naval-acadamy.jpg"
+    },
+    {
+      "title": "Telescopic Manipulator delivery to Gujarat Police",
+      "image": "tm-gp.jpeg"
+    },
+    {
+      "title": "CISF commissioning at Parliament House",
+      "image": "tm-cisf.jpeg"
+    },
+    {
+      "title": "Indian Army demonstration at Jalandhar",
+      "image": "tm-jalandhar.jpeg"
     }
   ]
 }
