@@ -1,0 +1,1483 @@
+{
+  "company": {
+    "name": "Maharshi Industries Pvt. Ltd.",
+    "motto": "Solution for a Smarter World",
+    "group": "S.S.B.I group",
+    "intro": "We are dedicated to becoming a prominent company in the defense and nuclear sectors, contributing to India's journey towards becoming a hub for cutting-edge, high-tech robotics and automation solutions in line with the MAKE IN INDIA initiative.",
+    "about": [
+      "Welcome to Maharshi Industries Pvt. Ltd., a premier entity within the S.S.B.I group, based in Ahmedabad since 2014. As a leader in the defense and nuclear sectors, we specialize in advanced manufacturing, system integration, and international export services, catering primarily to major government research organizations.",
+      "Our expertise encompasses a broad spectrum, from heavy-duty industrial equipment to cutting-edge IT solutions, with a focus on homeland security, mechanical products, and more. Maharshi Industries stands out as a key provider of specialized machinery, robotics, and comprehensive engineering design and fabrication services, adept at translating complex challenges into streamlined, efficient solutions.",
+      "Choosing Maharshi Industries means partnering with a company dedicated to excellence and innovation in critical sectors, where every solution contributes to a safer, sustainable, and secure future."
+    ],
+    "vision": "At Maharshi Industries Pvt. Ltd., our motto, 'Solution for a Smarter World,' embodies our commitment to enhancing efficiency and safety through cutting-edge robotics, AI/ML, AR/VR, and automation. In line with the 'Atmanirbhar Bharat' initiative, we merge Indian values with modern innovation, striving for a sustainable and ethical future that improves life globally.",
+    "mission": "Our mission is to lead globally in Robotics, AI/ML, AR/VR, and Automation, reshaping industries and elevating India as a beacon of innovation and technological excellence. With a foundation of integrity, innovation, and cultural respect, we are committed to crafting a future where technology and tradition come together to enhance societies around the world.",
+    "tagline": "Navnirmit Bharat, Aatma-Nirbhar Bharat",
+    "taglineEn": "New India, Self-Reliant India"
+  },
+  "contact": {
+    "email": "info@miplsolns.com",
+    "mobile": "+91 97273 88634",
+    "landlines": [
+      "079 27470712",
+      "079 27470713",
+      "079 27495348"
+    ],
+    "address": "505-509, 5th Floor, Aarya Epoch, Opp. Passport Seva Kendra, Nr. Vijay Cross-Rd, Navrangpura, Ahmedabad, Gujarat 380009",
+    "hours": "10:00 AM to 6:00 PM",
+    "linkedin": "https://www.linkedin.com/company/maharshi-industries-pvt-ltd/",
+    "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.438518934186!2d72.5487278!3d23.0443794!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e850058fc6aad%3A0xf2e065ce008da1f5!2sMaharshi%20Industries%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1720677756992!5m2!1sen!2sin"
+  },
+  "clients": [
+    {
+      "name": "ECIL",
+      "logo": "client/client-img-1.png"
+    },
+    {
+      "name": "DRDO – INMAS",
+      "logo": "client/client-img-2.png"
+    },
+    {
+      "name": "BARC",
+      "logo": "client/client-img-3.png"
+    },
+    {
+      "name": "Geological Survey of India",
+      "logo": "client/client-img-4.png"
+    },
+    {
+      "name": "IGCAR",
+      "logo": "client/client-img-5.png"
+    },
+    {
+      "name": "Indian Army",
+      "logo": "client/client-img-6.png"
+    },
+    {
+      "name": "Indian Navy",
+      "logo": "client/client-img-7.png"
+    },
+    {
+      "name": "NPCIL",
+      "logo": "client/client-img-8.png"
+    },
+    {
+      "name": "Nuclear Fuel Complex (NFC)",
+      "logo": "client/client-img-9.png"
+    },
+    {
+      "name": "RRCAT",
+      "logo": "client/client-img-10.png"
+    },
+    {
+      "name": "IIT Gandhinagar",
+      "logo": "client/client-img-11.png"
+    },
+    {
+      "name": "Tamil Nadu Commando Force",
+      "logo": "client/client-img-12.png"
+    },
+    {
+      "name": "Army Service Corps",
+      "logo": "client/client-img-13.png"
+    },
+    {
+      "name": "Indian Railways",
+      "logo": "client/client-img-14.png"
+    },
+    {
+      "name": "NIFT",
+      "logo": "client/client-img-15.jpg"
+    },
+    {
+      "name": "CISF",
+      "logo": "client/client-img-16.png"
+    },
+    {
+      "name": "Gujarat Police",
+      "logo": "client/client-img-17.png"
+    },
+    {
+      "name": "Goa Police",
+      "logo": "client/client-img-18.png"
+    },
+    {
+      "name": "National Forensic Sciences University",
+      "logo": "client/client-img-19.png"
+    },
+    {
+      "name": "Munitions India Limited",
+      "logo": "client/client-img-20.jpg"
+    },
+    {
+      "name": "DRDE Gwalior",
+      "logo": "client/client-img-21.png"
+    },
+    {
+      "name": "DMSRDE",
+      "logo": "client/client-img-22.jpg"
+    },
+    {
+      "name": "Petronet MHB Limited",
+      "logo": "client/client-img-23.jpg"
+    },
+    {
+      "name": "Nagpur Airport (MIHAN)",
+      "logo": "client/client-img-24.png"
+    },
+    {
+      "name": "EME School",
+      "logo": "client/client-img-25.jpg"
+    },
+    {
+      "name": "Department of Fisheries",
+      "logo": null
+    }
+  ],
+  "events": [
+    {
+      "year": 2026,
+      "title": "Securing Borders with Indigenous AI Technology — advanced AI-powered system deployed in high-altitude Jammu & Kashmir along the India-Pakistan border; 60+ days in the field at 10,000+ meters",
+      "image": "ai-technology.jpeg"
+    },
+    {
+      "year": 2026,
+      "title": "Telescopic Manipulator demonstration to Counter Explosives Device Unit, Indian Army, Jalandhar",
+      "image": "tm-jalandhar.jpeg"
+    },
+    {
+      "year": 2026,
+      "title": "Delivered 7 telescopic manipulators to Gujarat Police",
+      "image": "tm-gp.jpeg"
+    },
+    {
+      "year": 2026,
+      "title": "Honourable Home Minister Shri Amit Shah appreciating VR developed by MIPL for NFSU Tripura",
+      "image": "nfsu-tripura.jpg"
+    },
+    {
+      "year": 2026,
+      "title": "Mixed Reality Firing & Combat Simulator demonstrated to Railway Protection Force, Delhi",
+      "image": "mr-simulator.jpeg"
+    },
+    {
+      "year": 2026,
+      "title": "Delivered 4 telescopic manipulators to CISF personnel stationed at Parliament House",
+      "image": "tm-cisf.jpeg"
+    },
+    {
+      "year": 2025,
+      "title": "Sapt Shakti Expo — showcased indigenous defence and engineering solutions to the defence forces",
+      "image": "sapt-shakti-expo.jpeg"
+    },
+    {
+      "year": 2025,
+      "title": "East Tech Expo — showcased mission-critical technology solutions to the defence forces",
+      "image": "east-tech-expo.jpeg"
+    },
+    {
+      "year": 2025,
+      "title": "VR Based Train Simulator & VR walkthrough of CSMT appreciated by Shri Dharam Veer Meena, GM, Central Railways, at the 100 years of Railway Electrification event",
+      "image": "cst.jpg"
+    },
+    {
+      "year": 2024,
+      "title": "AI and VR solutions showcased to Vice Admiral Kiran Deshmukh, Chief of Procurement, Indian Navy, with officers of the Navy, Army and Air Force (AI Expo & INS Valsura)",
+      "image": "valsuraexpo.jpg"
+    },
+    {
+      "year": 2024,
+      "title": "Railway Driver Assistance System (RDAS) installed across Electrical and Diesel Loco sheds of Central, Northern, Eastern, South Eastern and North Eastern Railway",
+      "image": "rdas.jpg"
+    },
+    {
+      "year": 2024,
+      "title": "RDAS deployed at Diesel Loco Shed, Central Railway (Pune & Bhusaval) and Electric Loco Shed, Northern Railway",
+      "image": "dms.jpg"
+    },
+    {
+      "year": 2024,
+      "title": "VR Lab setup & installation at Indian Naval Academy, Ezhimala, Kerala (Asia's largest naval academy)",
+      "image": "indian-naval-acadamy.jpg"
+    },
+    {
+      "year": 2024,
+      "title": "Telescopic Manipulator demonstration at ADGP Operations, Chennai",
+      "image": "tm-adgp.jpg"
+    },
+    {
+      "year": 2024,
+      "title": "VR module demonstration to Lt Cdr of Indian Navy",
+      "image": "5da076c1-d1c5-4121-b3a6-1c9ce695535d.jpg"
+    },
+    {
+      "year": 2024,
+      "title": "Telescopic Manipulator demo & training to Tamil Nadu Commando Force",
+      "image": "training-demonstartion-tamilnadu-commado-force-1536x864.jpg"
+    },
+    {
+      "year": 2024,
+      "title": "MIPL celebrates its 10th anniversary with the whole team",
+      "image": "10th-anniversary-of-MIPL.jpg"
+    },
+    {
+      "year": 2024,
+      "title": "Installation and commissioning of AI based Accident Prevention System for Indian Army, Murshidabad",
+      "image": "027c6312-6ef7-454d-a728-a9d644b643f0.jpg"
+    },
+    {
+      "year": 2024,
+      "title": "Installation and commissioning of AI Based Remote Quality Inspection & Monitoring System for Indian Army, Murshidabad",
+      "image": "ai-based-system.jpg"
+    },
+    {
+      "year": 2023,
+      "title": "Installation, training & commissioning of VR Controlled Robotic System at DRDO-INMAS",
+      "image": "33d964dd-0f4c-4872-8400-5a13742e4152.jpg"
+    }
+  ],
+  "lifeAtMipl": [
+    {
+      "title": "10th Anniversary celebration at MIPL",
+      "image": "10th-anniversary-of-mipl.jpg"
+    },
+    {
+      "title": "Office trip to Shimla",
+      "image": "879af1a8-452b-4fa5-9a74-618b7e58a7ed.jpg"
+    },
+    {
+      "title": "Office trip to Kerala",
+      "image": "office-trip.jpg"
+    },
+    {
+      "title": "Life @ MIPL",
+      "image": "msp03025-e-1.jpg"
+    },
+    {
+      "title": "Life @ MIPL – trip",
+      "image": "trip-2.jpg"
+    },
+    {
+      "title": "Life @ MIPL – office trip",
+      "image": "life-mipl-office-trip.jpg"
+    },
+    {
+      "title": "Celebration with entire team",
+      "image": "life-mipl-celebration-with-entier-team.jpg"
+    },
+    {
+      "title": "Life @ MIPL",
+      "image": "01f3fac9-79d3-4915-8018-635424622039.jpg"
+    },
+    {
+      "title": "Engineering team with robotic platform",
+      "image": "about-us-team-1.jpg"
+    },
+    {
+      "title": "Airport & field deployment team",
+      "image": "about-us-team-2.jpeg"
+    },
+    {
+      "title": "Team beach outing",
+      "image": "about-us-team-3.jpeg"
+    },
+    {
+      "title": "MIPL team portrait",
+      "image": "about-us-team-4.jpeg"
+    },
+    {
+      "title": "Office celebration at MIPL",
+      "image": "about-us-team-5.jpg"
+    },
+    {
+      "title": "Christmas celebration at MIPL",
+      "image": "christmas-celebration.jpeg"
+    },
+    {
+      "title": "Independence Day celebration",
+      "image": "independence-celebration.jpeg"
+    },
+    {
+      "title": "MIPL engineering workspace",
+      "image": "about-us-img.png"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "robotics",
+      "summary": "Diverse robotic portfolio catering to various applications such as CBRNE, NDT, Firefighting, Underwater ROV, VR Operated Robots."
+    },
+    {
+      "id": "bdds",
+      "summary": "Remote tools that let bomb disposal squads handle suspicious objects from a safe distance."
+    },
+    {
+      "id": "underwater-rov",
+      "summary": "Unmanned, remotely controlled underwater vehicles for precise inspection of hulls, pipelines and structures, as well as research, search and rescue and environmental monitoring."
+    },
+    {
+      "id": "vr-ar",
+      "summary": "VR & AR based simulations for Nuclear, Oil & Gas, Disaster Management & Defense Industries."
+    },
+    {
+      "id": "ai-ml",
+      "summary": "Artificial Intelligence & Machine Learning based solutions for Defense, Road safety & Preventive Maintenance."
+    },
+    {
+      "id": "iobt",
+      "summary": "Wearable systems that report the health, threats and location of personnel in real time."
+    },
+    {
+      "id": "industrial-automation",
+      "summary": "Industrial automation for the nuclear, oil and gas sectors, enhancing efficiency, safety and sustainability."
+    },
+    {
+      "id": "spm",
+      "summary": "MIPL designs and manufactures Special Purpose Machinery tailored to the process and requirement: custom tooling design, robotic system solutions, custom fabricated fixtures, mechanical, electrical and software solutions, and precision multi-axis cutting machines."
+    },
+    {
+      "id": "drones-uav",
+      "summary": "Rapidly deployable tactical UAV platforms, payload systems, and immersive VR/MR drone pilot and trainee assessment simulators for defence and security forces."
+    }
+  ],
+  "productCategories": [
+    {
+      "id": "drones-uav",
+      "intro": "Advanced aerial reconnaissance and tactical drone platforms alongside Virtual and Mixed Reality drone flight training and trainee assessment simulators for defence and police forces.",
+      "lead": "Aerial Reconnaissance & Drone Simulation",
+      "products": [
+        {
+          "id": "nano-fly-x",
+          "name": "NANO FLY X — Rapid Deployable Compact Drone",
+          "description": "A rapid deployable compact drone and Virtual Reality-based tactical platform engineered for police and municipal operations in congested zones, narrow lanes, and GPS-denied pockets.",
+          "images": [
+            "drone-banner.jpg",
+            "drone-banner.png"
+          ],
+          "video": "drone-video.mp4",
+          "useCases": [
+            "Building entry before SWAT deployment",
+            "Surveillance in narrow lanes & congested markets",
+            "Hostage or barricade scenarios and GPS-denied urban pockets",
+            "Drain inspection, illegal encroachment documentation & overhead structural inspection",
+            "Command-level visibility before personnel deployment"
+          ]
+        },
+        {
+          "id": "kamikaze-drone",
+          "name": "Kamikaze Drone (Indian Army)",
+          "description": "Indigenous tactical unmanned aerial system developed for the Indian Army for precision defence deployment.",
+          "images": [
+            "drone-banner.png",
+            "tank.png"
+          ],
+          "useCases": [
+            "Defence tactical aerial missions for the Indian Army",
+            "Rapid field deployment in operational zones"
+          ]
+        },
+        {
+          "id": "drone-payload-15kg",
+          "name": "1.5 kg Payload System for Drone",
+          "description": "Modular 1.5 kg aerial payload system engineered for unmanned aerial vehicles supporting Indian Army field requirements.",
+          "images": [
+            "drone-banner.jpg"
+          ],
+          "specs": [
+            "Rated payload capacity: 1.5 kg",
+            "Designed for integration with Indian Army UAV platforms"
+          ]
+        },
+        {
+          "id": "drone-training-simulator",
+          "name": "Drone Training Simulator System",
+          "description": "Immersive virtual training system for drone piloting, mission planning, take-off, landing, navigation, and component inspection without operational risk.",
+          "images": [
+            "drone-banner.jpg"
+          ],
+          "video": "vr-based-drone.mp4",
+          "features": [
+            {
+              "title": "Flight Simulation",
+              "text": "Practise take-off, landing and tactical navigation across mission profiles."
+            },
+            {
+              "title": "Maintenance Modules",
+              "text": "Component inspection, fault troubleshooting and repair workflows."
+            },
+            {
+              "title": "Feedback & Evaluation",
+              "text": "Evaluate flight accuracy and operational efficiency safely."
+            }
+          ]
+        },
+        {
+          "id": "vr-drone-flying-suite",
+          "name": "VR Drone Flying Training Suite",
+          "description": "Full Virtual Reality drone flying suite built for the Indian Army to train operators in flight control, navigation, and mission rehearsal.",
+          "images": [
+            "drone-banner.png"
+          ],
+          "video": "vr-based-drone.mp4",
+          "useCases": [
+            "Indian Army UAV pilot onboarding and flight proficiency",
+            "Risk-free tactical mission planning and rehearsal"
+          ]
+        },
+        {
+          "id": "mr-headset-drone-sim",
+          "name": "MR Headset for Drone Training Simulator",
+          "description": "Mixed Reality headset integration for the MIPL Drone Training Simulator, blending physical controller feedback with virtual flight environments for the Indian Army.",
+          "images": [
+            "drone-banner.jpg"
+          ],
+          "useCases": [
+            "Hands-on controller ergonomics inside simulated airspace",
+            "Mixed reality tactical drone operation drills"
+          ]
+        },
+        {
+          "id": "instructor-console-drone",
+          "name": "Instructor Console for Drone Training and Trainee Assessment",
+          "description": "Dedicated instructor control and analytics console built for the Indian Army to configure scenarios and assess trainee flight performance in real time.",
+          "images": [
+            "drone-banner.png"
+          ],
+          "features": [
+            {
+              "title": "Scenario Control",
+              "text": "Configure flight environments and operational challenges from the instructor station."
+            },
+            {
+              "title": "Trainee Assessment",
+              "text": "Tracks flight accuracy, procedural compliance and mission outcomes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics",
+      "intro": "Our robotics solutions excel in challenging conditions, from Nuclear Decontamination and CBRNE scenarios to VR-enabled remote operations and NDT. Designed for maximum safety, precision, and efficiency, they transform hazardous tasks into safe, accurate operations, minimizing human risk.",
+      "products": [
+        {
+          "id": "minirov-eod",
+          "name": "MiniROV – EOD Robot",
+          "description": "A compact, battery-operated land-based EOD robotic system for safe detection, identification, and neutralization of hazardous objects, with robust mobility, modular payload integration, and dual communication modes.",
+          "images": [
+            "minirov.png",
+            "MiniROV.jpg"
+          ],
+          "specs": [
+            "Overall dimensions 1600 × 1200 × 1200 mm; maximum weight up to 100 kg",
+            "Rechargeable battery, minimum 2 hours continuous operation",
+            "Remote range ≥250 m (radio) and ≥50 m (fibre optic)",
+            "Climbs slopes and stairs up to 45°",
+            "Minimum lifting capacity 8 kg; telescopic arm extends up to 2 m",
+            "Compact, portable operator control station",
+            "Front and rear cameras for real-time situational awareness",
+            "Modular mounts for disruptor, RTVS, lifting bracket and shotgun",
+            "Operating temperature –15°C to +55°C"
+          ]
+        },
+        {
+          "id": "vigilbot",
+          "name": "VIGILBOT – AI Security & Surveillance Robot",
+          "description": "An AI-powered robot for autonomous patrolling and real-time threat detection at forward bases, ammunition depots and LAC posts, with continuous perimeter monitoring day and night.",
+          "images": [
+            "VIGILBOT.jpg"
+          ],
+          "specs": [
+            "Autonomous patrolling with real-time threat detection and alerts",
+            "AI computer vision for day and night",
+            "Detects and classifies humans, animals, vehicles and weapons",
+            "Intelligent alarms for unauthorized movement and breaches",
+            "User-friendly dashboard for monitoring and control"
+          ],
+          "video": "vigilbot-robot.mp4"
+        },
+        {
+          "id": "cbrne-robots",
+          "name": "CBRNE Robots (Nuclear Decontamination)",
+          "description": "Engineered for cleaning and decontaminating highly radioactive areas within hot cells, with sophisticated decontamination technology and an in-house Pan-Tilt Camera. Robots specially designed and commissioned for the Department of Atomic Energy, Government of India.",
+          "images": [
+            "nuclear-decontamination-robot.png"
+          ],
+          "features": [
+            {
+              "title": "Advanced Navigation & Control",
+              "text": "In-house Pan-Tilt camera for safe navigation in radiation zones; collision-free operation with proximity sensors; remote control from safe distances."
+            },
+            {
+              "title": "Superior Decontamination",
+              "text": "A variety of cleaning tools including abrasive scrubbers and chemical applicators."
+            },
+            {
+              "title": "Enhanced Safety",
+              "text": "Radiation-resistant materials for durability and reliability."
+            },
+            {
+              "title": "Modular & Customizable",
+              "text": "Interchangeable modules; customizable to any nuclear facility and task size."
+            }
+          ],
+          "useCases": [
+            "Decontamination of floor, tools & equipment inside a hot cell",
+            "Decontamination of rescue aircraft and their cockpit control electronics",
+            "Portable decontamination spray/bath for operators after work in radiation-prone zones"
+          ]
+        },
+        {
+          "id": "vr-controlled-robots",
+          "name": "VR Controlled Robots",
+          "description": "A remote inspection and operation system with a 6 DOF collaborative robot, a precision 2-finger gripper and a radiation sensor, for nuclear energy, medical research and high-tech manufacturing. Designed, commissioned and tested for Government of India research organizations.",
+          "images": [
+            "vr-controlled-robot.png",
+            "our-capabilities-img-12.jpg"
+          ],
+          "features": [
+            {
+              "title": "6 DOF COBOT",
+              "text": "Mimics human arm movements with high precision in tight spaces."
+            },
+            {
+              "title": "2-Finger Gripper",
+              "text": "Handles everything from delicate components to robust tools."
+            },
+            {
+              "title": "HD 3D Camera",
+              "text": "Detailed views via VR for remote inspection and operation."
+            },
+            {
+              "title": "Versatile Use",
+              "text": "Remote inspections, operating panels (MCBs, push buttons, toggle switches) and EOD operations."
+            }
+          ],
+          "useCases": [
+            "Remote inspection and operation through telepresence in pipelines, industrial facilities or disaster zones",
+            "VR-based training and education for industries, excellence centres and colleges",
+            "Showcasing capabilities at exhibitions and trade shows"
+          ],
+          "video": "trinetra-robot.mp4"
+        },
+        {
+          "id": "ndt-robots",
+          "name": "NDT Robots",
+          "description": "Robots that combine advanced robotics with precise Non-Destructive Testing for early flaw detection in infrastructure and machinery, commissioned for Government of India organizations. Industries: Dairy, Oil & Gas, Nuclear Reactors, Power Plants, Pharma, Infrastructure.",
+          "images": [
+            "ndt-robot.png",
+            "ndt-boiler-inspection.jpg",
+            "ndt-food-industry.jpg",
+            "ndt-oil-gas.jpeg"
+          ],
+          "industries": [
+            {
+              "title": "Dairy",
+              "text": "Non-invasive inspections of tanks and pipelines for product quality and compliance."
+            },
+            {
+              "title": "Oil & Gas",
+              "text": "Remote inspection of pipelines, tanks and offshore platforms."
+            },
+            {
+              "title": "Nuclear Reactors",
+              "text": "Weld inspections and radiation monitoring without exposing personnel."
+            }
+          ],
+          "useCases": [
+            "UT spot thickness and scans",
+            "Remote visual inspection in challenging surroundings",
+            "Storage tank shell and roof inspections",
+            "Pressure vessel inspections",
+            "Pipeline & tube inspections",
+            "Laser surface 2D/3D mapping to detect defects",
+            "Boiler inspection for scale, corrosion or leaks",
+            "Visual inspection of confined space pipes",
+            "Multiband diameter pipe inspection",
+            "Ferrous infrastructure inspection",
+            "Ultrasonic NDT",
+            "Eddy current NDT of vessels, structures, pipes & tubes"
+          ],
+          "video": "ndt-robot.mp4"
+        },
+        {
+          "id": "firefighting-robot",
+          "name": "Firefighting Robot",
+          "description": "Robots that assist in extinguishing fires in dangerous or inaccessible areas, supporting suppression and search and rescue.",
+          "images": [
+            "dockcleaning-robot.png",
+            "firefighting-robot.png",
+            "Fire-fight-1-1536x1021.jpg"
+          ],
+          "features": [
+            {
+              "title": "Heat Resistance",
+              "text": "Materials that withstand extreme heat up to 400–500 °C."
+            },
+            {
+              "title": "Enhanced Mobility",
+              "text": "Traverses terrain including stairs and rubble."
+            },
+            {
+              "title": "Fire Suppression Tools",
+              "text": "Deploys water or foam directly at the source."
+            },
+            {
+              "title": "Communication Systems",
+              "text": "Cameras and sensors for real-time data."
+            }
+          ],
+          "useCases": [
+            "Industrial fires (chemical plants, refineries)",
+            "Urban search and rescue",
+            "Wildfire management",
+            "Proximity firefighting from a safe distance",
+            "Hazardous material handling",
+            "Remote monitoring",
+            "Post-fire structural inspections"
+          ]
+        },
+        {
+          "id": "underwater-rov",
+          "name": "Underwater ROV",
+          "description": "Unmanned, remotely controlled underwater vehicles for precise inspection of hulls, pipelines and structures, as well as research, search and rescue, fisheries monitoring and environmental inspection (deployed for Department of Fisheries).",
+          "images": [
+            "underwater-rov.png",
+            "underwater-rov-1.jpeg",
+            "underwater-rov-2.jpeg",
+            "whatsapp-image-2024-06-01-at-5-19-54-pm-1.jpg",
+            "whatsapp-image-2024-06-01-at-5-19-53-pm.jpg"
+          ],
+          "features": [
+            {
+              "title": "HD Imaging & Precise Navigation",
+              "text": "For low-visibility, high-pressure environments."
+            },
+            {
+              "title": "Durability",
+              "text": "Built for harsh underwater conditions."
+            },
+            {
+              "title": "Autonomy and AI",
+              "text": "Sophisticated task performance with minimal oversight."
+            },
+            {
+              "title": "Advanced Sensing",
+              "text": "Detailed environmental data for research and monitoring."
+            },
+            {
+              "title": "Eco-Conscious Design",
+              "text": "Minimizes ecological disturbance."
+            }
+          ],
+          "useCases": [
+            "Hull inspections",
+            "Underwater pipeline inspections",
+            "Bridge, dam and offshore platform inspections",
+            "Marine biology studies",
+            "Salvage operations",
+            "Aquaculture monitoring",
+            "Search & rescue and covert surveillance (disaster management, fire departments, law enforcement)",
+            "Sump, cooling water channel, wastewater, desalination and reservoir inspection",
+            "Dams, ports & bridges: piers, piles, riverbed profiling, dam gate, upstream wall, reservoir bathymetry, jetty & breakwater, under-berth inspection"
+          ]
+        },
+        {
+          "id": "dock-cleaning-robot",
+          "name": "Multi-terrain Dock Cleaning Robot (Indian Navy)",
+          "description": "Remotely operated multipurpose dock cleaning and fire-suppression robotic platform built for the Indian Navy and high-risk maritime or industrial zones.",
+          "images": [
+            "dockcleaning-robot.png",
+            "firefighting-robot.png"
+          ],
+          "specs": [
+            "Remote operation range up to 400 m",
+            "Remote operated water monitor with 1800 LPM discharge capacity",
+            "Water stream projection up to 50 m",
+            "Multi-camera system for day & night visibility"
+          ],
+          "useCases": [
+            "Multi-terrain naval dock cleaning and washdown (Indian Navy)",
+            "Industrial park, chemical storage and urban fire response"
+          ]
+        },
+        {
+          "id": "negative-pressure-robot",
+          "name": "Negative Pressure Based Robot for Inspection (BARC)",
+          "description": "Specialized negative-pressure inspection robotic platform designed and supplied for Bhabha Atomic Research Centre (BARC) nuclear facilities.",
+          "images": [
+            "nuclear-decontamination-robot.png"
+          ],
+          "useCases": [
+            "Remote inspection inside nuclear containment and radiation zones at BARC"
+          ]
+        },
+        {
+          "id": "mobile-cleaning-radiation-robot",
+          "name": "Mobile Cleaning Robot under Radiation Environment (BARC)",
+          "description": "Mobile decontamination and cleaning robot engineered for Bhabha Atomic Research Centre (BARC) to clean radioactive floors and equipment using radiation-resistant materials and in-house Pan-Tilt camera control.",
+          "images": [
+            "nuclear-decontamination-robot.png"
+          ],
+          "useCases": [
+            "Decontamination of floors, tools and equipment in BARC radiation zones",
+            "Remote cleaning without exposing personnel to radiation"
+          ]
+        },
+        {
+          "id": "sliding-suction-crawler",
+          "name": "Sliding Suction Cup Based Crawler (BARC)",
+          "description": "Wall- and surface-climbing sliding suction cup robotic crawler developed for Bhabha Atomic Research Centre (BARC) inspection tasks.",
+          "images": [
+            "ndt-boiler-inspection.jpg",
+            "ndt-robot.png"
+          ],
+          "useCases": [
+            "Vertical surface and storage tank / structure traversal at BARC"
+          ]
+        },
+        {
+          "id": "igcar-ndt-robots",
+          "name": "PACT Robot for NDT & Experimental Robot for NDT (IGCAR)",
+          "description": "Custom Non-Destructive Testing robotic platforms — PACT Robot for NDT and Experimental Robot for NDT — engineered for Indira Gandhi Centre for Atomic Research (IGCAR).",
+          "images": [
+            "ndt-robot.png",
+            "ndt-oil-gas.jpeg"
+          ],
+          "video": "ndt-robot.mp4",
+          "useCases": [
+            "Ultrasonic & remote visual Non-Destructive Testing at IGCAR",
+            "Pipeline, vessel and reactor component inspection"
+          ]
+        },
+        {
+          "id": "nbc-chemical-test-robot",
+          "name": "Automated Chemical Test Equipment with Robotic Arm (DRDE Gwalior)",
+          "description": "Automated Nuclear, Biological, and Chemical (NBC) sample testing platform with robotic arm and computer-vision breakthrough detection developed for DRDE Gwalior to test protective gear materials against chemical warfare agents including Sulfur Mustard Gas.",
+          "images": [
+            "industrial-automation-system.jpg"
+          ],
+          "video": "automation-gwalior.mp4",
+          "features": [
+            {
+              "title": "End-to-End Test Automation",
+              "text": "Automated sample handling with precise exposure, timing and environmental control."
+            },
+            {
+              "title": "Vision Breakthrough Detection",
+              "text": "Computer vision detects material breakthrough in real time with continuous data logging."
+            },
+            {
+              "title": "Operator Safety",
+              "text": "Minimal human intervention during hazardous chemical warfare agent testing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bdds",
+      "intro": "Leading organization developing & delivering Bomb Detection & Disposal equipment to the Indian forces.",
+      "products": [
+        {
+          "id": "eod-robot",
+          "name": "EOD Robot",
+          "description": "A battery-operated land rover that can undertake multiple missions to scan, locate and dispose of or destroy hazardous objects safely, for first responders and defence teams.",
+          "images": [
+            "eod-robot-img.png",
+            "minirov.png",
+            "EOD-robot.png"
+          ],
+          "features": [
+            {
+              "title": "Remote Safety",
+              "text": "Operate from a safe distance in unstable environments."
+            },
+            {
+              "title": "Efficient Neutralization",
+              "text": "Versatile tools for quick disarmament of explosive threats."
+            },
+            {
+              "title": "Instant Insights",
+              "text": "Fast data analysis for prompt response."
+            },
+            {
+              "title": "Ease of Use",
+              "text": "Intuitive interfaces for emergency teams."
+            }
+          ]
+        },
+        {
+          "id": "telescopic-manipulator",
+          "name": "Telescopic Manipulator",
+          "description": "Handles and manipulates unknown suspicious objects such as IEDs from a safe distance, from trees and dustbins to under vehicles, and can grip objects as light as an egg without breakage.",
+          "images": [
+            "telescopic-manipulator.jpeg",
+            "telescopic-manipulator-demo.jpeg",
+            "telescopic-manipulator-1-1536x864.jpg",
+            "tm-adgp.jpg",
+            "tm-gp.jpeg",
+            "tm-cisf.jpeg",
+            "tm-jalandhar.jpeg"
+          ],
+          "specs": [
+            "Length 5 m fully extended, 900 mm collapsed",
+            "Weight ≤9 kg without wheels, <15 kg with wheels & counterweight",
+            "Lifts up to 25 kg",
+            "Minimum stand-off distance 3 m from the claw tip when fully extended",
+            "Break-away tip reduces recoil in case of explosion",
+            "Adjustable claw opens to 210 mm",
+            "Folds into a small, portable wheeled carrying case",
+            "Operates –20 °C to +60 °C",
+            "Water-resistant electronics and battery case",
+            "6-hour continuous operation on a Li-ion battery",
+            "Optional L-shaped, teethed and straight jaws",
+            "Adjustable shoulder strap for use in a bomb suit",
+            "Aluminium, stainless steel and carbon fibre construction"
+          ]
+        },
+        {
+          "id": "crot",
+          "name": "Car Remote Opening Toolkit (CROT)",
+          "description": "Allows bomb disposal squads to safely open potentially booby-trapped vehicles from a distance. Usable on all vehicles.",
+          "images": [
+            "crot-system.png",
+            "CROT.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vr-ar",
+      "intro": "Industries such as Nuclear, Defense, Law Enforcement, and Oil & Gas face unprecedented challenges that demand innovative solutions. Our AR and VR technologies are designed to meet these needs, offering immersive simulators and training modules that set new standards in operational efficiency and safety.",
+      "lead": "Revolutionize Your Operations with Advanced AR/VR Solutions",
+      "products": [
+        {
+          "id": "mr-firing-combat",
+          "name": "Mixed Reality Firing & Combat Simulator",
+          "description": "Indigenously developed Mixed Reality tactical firing and combat training system for police and Armed forces featuring recoil-enabled VR-compatible weapons and live performance analytics.",
+          "images": [
+            "mr-simulator.jpeg"
+          ],
+          "video": "mr-in-combat.mp4",
+          "features": [
+            {
+              "title": "Immersive Tactical Scenarios",
+              "text": "Multi-scenario VR environment with live-fire tactical simulation."
+            },
+            {
+              "title": "Recoil-Enabled Hardware",
+              "text": "VR-compatible weapon hardware for realistic handling."
+            },
+            {
+              "title": "Real-Time Analytics & Zero Ammo",
+              "text": "Measures marksmanship improvement with zero live ammunition cost."
+            }
+          ]
+        },
+        {
+          "id": "vr-convoy-route",
+          "name": "VR Based Convoy Route Orientation Infrastructure (Indian Army)",
+          "description": "Mixed and Virtual Reality convoy route orientation and military driving training infrastructure built for the Indian Army, covering trucks, buses, tanks and light vehicles across deserts, mountains, forests, river crossings and snow.",
+          "images": [
+            "driving-sim-1.jpg",
+            "tank.png"
+          ],
+          "features": [
+            {
+              "title": "Realistic Terrain Simulation",
+              "text": "Virtual environments replicating desert, mountain, forest, river and snow terrains."
+            },
+            {
+              "title": "Emergency & Weather Drills",
+              "text": "Simulates tire blowouts, brake failures, fog, rain, dust storms and snow."
+            },
+            {
+              "title": "AI Performance Evaluation",
+              "text": "Tracks driving behavior, safety compliance and reaction time."
+            }
+          ]
+        },
+        {
+          "id": "vr-hhti-eme",
+          "name": "VR Training Aid for HHTI with LRF (EME School)",
+          "description": "Virtual Reality training simulator for Hand-Held Thermal Imager (HHTI) with Laser Range Finder (LRF) maintenance, repair and operation developed for EME School.",
+          "images": [
+            "hhti_img.jpeg"
+          ],
+          "features": [
+            {
+              "title": "Assembly & Disassembly",
+              "text": "Complete system teardown and reassembly from scratch in VR."
+            },
+            {
+              "title": "Fault Insertion & Diagnostics",
+              "text": "Simulated fault insertion for preventive and corrective maintenance workflows."
+            },
+            {
+              "title": "Step-by-Step Operation",
+              "text": "Safe repetition of critical HHTI and LRF procedures without live hardware wear."
+            }
+          ]
+        },
+        {
+          "id": "vr-forensics-nfsu",
+          "name": "VR Crime Scene Investigation, Digital Forensic & Road Accident Simulator (NFSU)",
+          "description": "Virtual Reality Crime Scene Investigation (CSI), digital forensics and road accident reconstruction training modules developed for the National Forensic Sciences University (NFSU).",
+          "images": [
+            "nfsu-tripura.jpg"
+          ],
+          "video": "vr-forensic.mp4",
+          "useCases": [
+            "Crime Scene Investigation (CSI) SOP rehearsal, fingerprinting and bloodstain analysis",
+            "AR-VR Digital Forensic training module for NFSU",
+            "AR-VR Road Accident investigation and reconstruction module",
+            "Cybercrime, homicide, burglary and poisoning scenario models"
+          ]
+        },
+        {
+          "id": "virtual-tour-nift",
+          "name": "Virtual Tour Utility & 360° Video (NIFT)",
+          "description": "Web and VR-ready 360° Virtual Tour Utility Service allowing stakeholders to inspect facilities and campuses interactively from any location, deployed for NIFT.",
+          "images": [
+            "virtual-tour.jpeg"
+          ],
+          "useCases": [
+            "Interactive 360° video walkthroughs and virtual campus tours for NIFT",
+            "Remote facility orientation via VR headset or web browser"
+          ]
+        },
+        {
+          "id": "vr-fire-safety-petronet",
+          "name": "VR Based Fire Safety Simulator (Petronet MHB Limited)",
+          "description": "Mixed and Virtual Reality fire and disaster response simulator enabling firefighters and pipeline operators to train safely on structural, industrial and hydrocarbon fire emergencies, deployed for Petronet MHB Limited.",
+          "images": [
+            "Fire-fight-1-1536x1021.jpg"
+          ],
+          "video": "fire-fighting.mp4",
+          "useCases": [
+            "Fire safety and emergency response drills for Petronet MHB Limited",
+            "Digital twin environments for industrial plants, LPG storage and public buildings"
+          ]
+        },
+        {
+          "id": "vr-train-maintenance",
+          "name": "VR Based Train Maintenance Training Modules (Central Railway)",
+          "description": "Immersive Virtual Reality railway maintenance, repair and electrical/mechanical alignment training modules developed for Central Railway.",
+          "images": [
+            "railway-expo.png",
+            "CST.png"
+          ],
+          "video": "vr-railway.mp4",
+          "features": [
+            {
+              "title": "Immersive Rolling Stock Work",
+              "text": "Trainees practice electrical and mechanical alignments inside virtual coaches and locomotives."
+            },
+            {
+              "title": "Performance Analytics",
+              "text": "Tracks procedural accuracy and reduces dependency on physical maintenance tools."
+            }
+          ]
+        },
+        {
+          "id": "vr-nuclear",
+          "name": "Nuclear & Thermal Industry",
+          "description": "VR simulations that replicate critical procedures and emergency scenarios, offering a hands-on learning experience without the inherent dangers.",
+          "images": [
+            "VR-simulation-photos-1.jpeg"
+          ],
+          "useCases": [
+            "Maintenance training of Steam Turbines and Generators",
+            "Emergency Response Drills Simulation",
+            "Simulations for operations of pumps, valves and radiation monitoring equipment"
+          ]
+        },
+        {
+          "id": "vr-education",
+          "name": "Education Sector",
+          "description": "VR modules for engineering and medical disciplines, covering civil, electrical, electronics, IT, and mechanical fields.",
+          "images": [
+            "education-sector-img.jpeg"
+          ],
+          "useCases": [
+            "Machine modules for in-depth understanding of machinery functions",
+            "Experiment simulations for safe scientific exploration",
+            "Industrial environments for virtual tours of operational facilities"
+          ]
+        },
+        {
+          "id": "vr-logistics",
+          "name": "Supply Chain / Logistics Sector",
+          "description": "Immersive VR for storage and inventory optimization, from fire safety in LPG cylinder storage to first-in-first-out for dry ration supplies, with training on stacking, rotation and emergency response in a virtual warehouse.",
+          "images": [
+            "VR-simulation-photos-1.jpeg"
+          ]
+        },
+        {
+          "id": "vr-oil-gas",
+          "name": "Oil & Gas Industry",
+          "description": "Immersive simulations for hazardous environment training, complex equipment handling, and detailed maintenance procedures.",
+          "images": [
+            "VR-in-Oil-Gas-1.jpg"
+          ],
+          "useCases": [
+            "Equipment MRO",
+            "Safety procedures and disaster management training"
+          ]
+        },
+        {
+          "id": "vr-defence",
+          "name": "Defense and Public Safety",
+          "description": "AR & VR combat and strategic planning simulations with hyper-realistic battlefield scenarios that improve decision-making, strategy, and teamwork, for the Air Force, Navy, Army and Paramilitary.",
+          "images": [
+            "VR-in-Defence.png"
+          ],
+          "useCases": [
+            "Infantry Combat Simulation",
+            "Aircraft Inspection and MRO",
+            "Emergency Response and Medical Training",
+            "Disaster Management",
+            "Equipment MRO"
+          ]
+        }
+      ],
+      "why": [
+        {
+          "title": "Immersive Learning",
+          "text": "Realistic, interactive scenarios that boost skill retention and readiness."
+        },
+        {
+          "title": "Customized for You",
+          "text": "Each solution is crafted to meet your industry's unique demands."
+        },
+        {
+          "title": "Safety First",
+          "text": "Risk-free virtual environments allow safe practice of critical operations."
+        },
+        {
+          "title": "Scalable & Integrative",
+          "text": "Flexible solutions that integrate into your existing training framework."
+        },
+        {
+          "title": "Support & Insights",
+          "text": "Full-scale support and analytics for continuous training improvement."
+        }
+      ]
+    },
+    {
+      "id": "ai-ml",
+      "intro": "AI solutions for Defense, Nuclear, Railway, Transportation, Oil & Gas sectors, encompassing accident prevention, driver monitoring, predictive maintenance, vehicle and machine monitoring, and AI-based chatbot functionalities.",
+      "products": [
+        {
+          "id": "ai-divyachakshu",
+          "name": "AI Divyachakshu",
+          "description": "Intelligent multi-sensor AI surveillance software built for the Indian Army that ingests live feeds from Bullet/PTZ cameras, HHTI/Lorros/MTMSL/TIIOE thermal optics, PIR/seismic sensors and BFSR radar to alert command centres automatically.",
+          "images": [
+            "divyachakshu.jpg"
+          ],
+          "features": [
+            {
+              "title": "Multi-Sensor Ingestion",
+              "text": "Upgrades existing CCTV, thermal optics (HHTI, Lorros, MTMSL, TIIOE), PIR/seismic sensors and BFSR radar without replacing hardware."
+            },
+            {
+              "title": "Real-Time Threat Classification",
+              "text": "Automated vehicle, human movement, weapon detection, face recognition and ANPR."
+            },
+            {
+              "title": "Command Centre Alerts",
+              "text": "Instant alerts for suspicious movement and unauthorized access."
+            }
+          ]
+        },
+        {
+          "id": "ai-surveillance-detection",
+          "name": "AI Based Surveillance & Detection Software",
+          "description": "Edge AI surveillance and automated detection suite deployed for Indian Army and municipal infrastructure monitoring with 24x7 day-and-night analytics.",
+          "images": [
+            "day&night-view.png",
+            "ai-technology.jpeg"
+          ],
+          "specs": [
+            "On-device Edge AI processing transmitting 5-10 sec timestamped + GPS-tagged event clips",
+            ">= 80% detection accuracy with < 10% false positives",
+            "24x7 day and night continuous operation",
+            "Indexed and searchable command dashboard records"
+          ],
+          "useCases": [
+            "Perimeter and high-altitude border surveillance (Indian Army)",
+            "Smart dashcam municipal monitoring (potholes, damaged lights, encroachments, smoke/fire alerts)"
+          ]
+        },
+        {
+          "id": "ai-rdas",
+          "name": "AI Railway Driver Monitoring System (RDAS)",
+          "description": "NABL vibration-certified AI Railway Driver Assistance & Monitoring System deployed across Central Railway (Pune & Bhusaval), Northern Railway, Eastern Railway, South Eastern Railway and North Eastern Railway locomotive sheds.",
+          "images": [
+            "railway-ina.jpeg",
+            "day&night-view.png",
+            "RDAS.jpeg",
+            "DMS.jpg"
+          ],
+          "features": [
+            {
+              "title": "24x7 Vigilance Monitoring",
+              "text": "Smart eye-tracking alerts against fatigue, distraction, phone use and anti-infrared glasses in any lighting."
+            },
+            {
+              "title": "Loco-Ready Hardware",
+              "text": "Lightweight rugged enclosure certified by an NABL-accredited lab for high-vibration locomotive environments."
+            },
+            {
+              "title": "Pan-Zonal Deployment",
+              "text": "Operating at Central (Pune & Bhusaval), Northern, Eastern, South Eastern and North Eastern Railways."
+            }
+          ]
+        },
+        {
+          "id": "ai-quality-inspection",
+          "name": "AI Based Remote Quality Inspection & Monitoring System",
+          "description": "Computer vision quality inspection and remote monitoring system commissioned for Munitions India Limited and the Indian Army (Murshidabad) to automate defect detection, OCR verification, gauging and digital audit reporting.",
+          "images": [
+            "qualitysystem.png",
+            "ai-based-system.jpg"
+          ],
+          "features": [
+            {
+              "title": "Computer Vision & AI Defect Detection",
+              "text": "Automated visual inspection, OCR verification and automated gauging."
+            },
+            {
+              "title": "Leak & Packaging Inspection",
+              "text": "Identifies structural or packaging anomalies in real time."
+            },
+            {
+              "title": "Audit Trail & Smart Analytics",
+              "text": "Generates digital inspection reports and traceable audit logs."
+            }
+          ]
+        },
+        {
+          "id": "ai-ppe-monitoring",
+          "name": "AI Based Safety PPE Monitoring System",
+          "description": "Computer vision workplace safety compliance system that automatically detects whether personnel are wearing required helmets, high-visibility vests, gloves and masks in real time.",
+          "images": [
+            "ppe-detection.jpg"
+          ],
+          "features": [
+            {
+              "title": "Real-Time PPE Detection",
+              "text": "Detects safety helmets, vests, gloves, masks and protective gear automatically."
+            },
+            {
+              "title": "Instant Violation Alerts",
+              "text": "Triggers compliance alerts and workplace safety analytics over existing CCTV cameras."
+            }
+          ]
+        },
+        {
+          "id": "accident-prevention",
+          "name": "AI Based Accident Prevention System",
+          "description": "Elevates road safety for Indian Army vehicles, loco pilots, bus drivers and more. Monitors driver fatigue through advanced eye-tracking technology.",
+          "images": [
+            "ai-based-system.jpg",
+            "AI-based-accident-prevention-3.jpg",
+            "AI-based-accident-prevention-1.png"
+          ],
+          "features": [
+            {
+              "title": "Smart Eye Monitoring",
+              "text": "AI algorithms track eye movements, alerting against driver fatigue."
+            },
+            {
+              "title": "Drink & Drive Identifier",
+              "text": "Detects whether the driver has consumed alcohol and gives auditory feedback."
+            },
+            {
+              "title": "Adaptable in any light",
+              "text": "Performs in low light conditions for 24/7 vigilance."
+            },
+            {
+              "title": "Ethnicity Calibration",
+              "text": "Tailored for diverse driver personnel for precise assessments."
+            },
+            {
+              "title": "Distraction Detection",
+              "text": "Warns against mobile phone use, smoking and drinking while driving."
+            },
+            {
+              "title": "Data Logging",
+              "text": "Records the sleeping history of the driver while driving."
+            },
+            {
+              "title": "Alert duration",
+              "text": "Continuous till appropriate action is taken."
+            },
+            {
+              "title": "Rugged & Ergonomic",
+              "text": "Lightweight and rugged enclosure."
+            },
+            {
+              "title": "Vibration Proof",
+              "text": "Certified by an NABL accredited lab to run as usual under high vibration."
+            },
+            {
+              "title": "Buzzer tunes",
+              "text": "Change based on sleepiness alert; also warns against anti-infrared glasses."
+            }
+          ]
+        },
+        {
+          "id": "predictive-maintenance",
+          "name": "AI Based Predictive Maintenance",
+          "description": "Advanced AI algorithms forecast and prevent potential breakdowns in vehicles, machinery, oil and gas vessels and more, using real-time data analytics to minimize downtime and maximize asset lifespan.",
+          "images": [
+            "predective-maintainanace.jpg",
+            "predictive-maintainace-phot-1536x827.jpg"
+          ],
+          "features": [
+            {
+              "title": "Timely Maintenance",
+              "text": "Schedules interventions at optimal times, extending equipment lifespan."
+            },
+            {
+              "title": "Failure Prediction",
+              "text": "Forecasts equipment malfunctions, enabling preemptive action."
+            },
+            {
+              "title": "Operational Efficiency",
+              "text": "Reduces downtime, ensuring smooth transit operations."
+            },
+            {
+              "title": "Cost Reduction",
+              "text": "Minimizes maintenance expenses by preventing major failures."
+            }
+          ],
+          "useCases": [
+            "Predictive Maintenance system for Metro Rail Equipment",
+            "Predictive Maintenance system for Armored Vehicles",
+            "Predictive Maintenance of mining equipment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iobt",
+      "intro": "Connected, wearable systems that keep commanders aware of the health, status and location of their teams in the field.",
+      "products": [
+        {
+          "id": "damage-detection",
+          "name": "Vitality & Distress Detection System",
+          "description": "For the Military, Police, ATS, NSG, NDRF and Special Operation teams: identifies bullet impacts with real-time display of health, threats and location.",
+          "images": [
+            "Vitality-distress-Detection-system-IoBT.png",
+            "iobt-system.jpg",
+            "iobt-collage.jpg"
+          ],
+          "specs": [
+            "Feedback on bullet impact and injury location, blood type and geolocation",
+            "Communicates within 6 km range in woods, industrial areas or buildings",
+            "More than 10 hours of continuous operation per charge",
+            "Operating range –40 °C to 60 °C",
+            "Weight 300 g",
+            "AES-128 encryption"
+          ]
+        },
+        {
+          "id": "health-monitoring",
+          "name": "Smart Health Monitoring System — Physiological Sensors in Bullet Proof Jacket (DMSRDE)",
+          "description": "Developed with DMSRDE: integration of physiological sensors for real-time health monitoring inside ballistic bullet-proof jackets. Transfers heart rate, pulse, SpO2, body temperature and impact telemetry to base stations without internet or GSM across ~6 km range.",
+          "images": [
+            "iobt-collage.jpg",
+            "iobt-system.jpg",
+            "Vitality-distress-Detection-system-IoBT.png"
+          ],
+          "specs": [
+            "Physiological monitoring: heart rate, pulse, SpO2 and body temperature inside BPJ (DMSRDE)",
+            "Quadrant bullet-impact detection with blood type and GPS location telemetry",
+            "RF communication range up to 5-6 km in woods, industrial or urban terrain without GSM/internet",
+            "More than 10 hours continuous operation; < 300 g lightweight wearable unit",
+            "Operating temperature -40 °C to +60 °C; AES-128 encrypted link"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "industrial-automation",
+      "intro": "Industrial automation for the nuclear, oil and gas sectors, enhancing efficiency, safety and sustainability.",
+      "products": [
+        {
+          "id": "shut-off-rod",
+          "name": "Automation of Shut-off Rod Mechanism for PHWR Nuclear Reactor",
+          "description": "Automates the control and deployment of shutdown rods, enhancing reactor safety and operational efficiency.",
+          "images": [
+            "industrial-automation-1.jpeg",
+            "SOR-GUi.jpeg",
+            "industrial-automation-system.jpg"
+          ],
+          "features": [
+            {
+              "title": "Operational Efficiency",
+              "text": "Automates routine tasks for focused human oversight."
+            },
+            {
+              "title": "Reliability",
+              "text": "Redundancy and fail-safes for continuous operation."
+            },
+            {
+              "title": "Easy Integration",
+              "text": "Integrates with existing reactor control systems."
+            }
+          ]
+        },
+        {
+          "id": "melter-automation",
+          "name": "Automation of 5-Axis Melter Dismantling System for NRB, BARC",
+          "description": "Automates the control and cutting operations of the Melter Dismantling System with precise control and feedback through VFDs, relays, MCBs and control buttons.",
+          "images": [
+            "melter-system.jpg",
+            "melter-system2.jpg"
+          ],
+          "features": [
+            {
+              "title": "Reliability",
+              "text": "Redundancy and fail-safes for continuous operation."
+            }
+          ]
+        },
+        {
+          "id": "real-time-data-logger",
+          "name": "Real Time Data Logger (BARC)",
+          "description": "Industrial real-time acquisition and data logging system engineered for Bhabha Atomic Research Centre (BARC) process monitoring and diagnostics.",
+          "images": [
+            "industrial-automation-system.jpg",
+            "industrial-automation-1.jpeg"
+          ],
+          "useCases": [
+            "Continuous process parameter acquisition and fault logging at BARC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spm",
+      "intro": "MIPL designs and manufactures Special Purpose Machinery tailored to the process and requirement: custom tooling design, robotic system solutions, custom fabricated fixtures, mechanical, electrical and software solutions, and precision multi-axis cutting machines.",
+      "products": [
+        {
+          "id": "melter-dismantling",
+          "name": "5-Axis Melter Dismantling System",
+          "description": "Custom-engineered for the Nuclear Recycle Board at Bhabha Atomic Research Centre. Supports cutters, grippers, hammers, grinders and vacuum cleaners for cutting, dismantling and material handling, with a compact, modular, remote-controlled design.",
+          "images": [
+            "melter-system.jpg",
+            "melter-system2.jpg",
+            "Recent-Melter-Actual-Photo-scaled.jpeg",
+            "special-purpose-machine.jpg"
+          ],
+          "features": [
+            {
+              "title": "Flexibility",
+              "text": "Accommodates a wide range of cutting tools and accessories."
+            },
+            {
+              "title": "Efficiency",
+              "text": "Cutting, dismantling and material handling with remote maintenance."
+            },
+            {
+              "title": "Durability & Safety",
+              "text": "Meets nuclear safety regulations and ASME / industrial standards."
+            }
+          ]
+        },
+        {
+          "id": "ingot-unloading",
+          "name": "Ingot Unloading System",
+          "description": "Designed for NFC's production process to unload stuck zircalloy ingots without interrupting the line.",
+          "images": [
+            "special-purpose-machine-2.jpg",
+            "special-purpose-machine-1.jpeg",
+            "ingot-unloading-system-img (1).jpg"
+          ],
+          "features": [
+            {
+              "title": "Adaptive Floating Hydraulic Press",
+              "text": "55-ton capacity, adjusts to different ingot sizes."
+            },
+            {
+              "title": "Vertical Heating System",
+              "text": "Reaches up to 530 °C to loosen stuck ingots."
+            }
+          ]
+        },
+        {
+          "id": "basket-storage",
+          "name": "Automatic Basket Storage System",
+          "description": "Custom-engineered for the Nuclear Fuel Complex: automated basket picking, pit storage and FIFO memory-based unloading. Servo operated, PLC-HMI controlled gantry on linear guideways and ballscrews.",
+          "images": [
+            "special-purpose-machine-3.png",
+            "industrial-spm-machine.png",
+            "Automatic-Basket-Placement-System-.png"
+          ],
+          "features": [
+            {
+              "title": "Flexible",
+              "text": "Manual and fully automated modes."
+            },
+            {
+              "title": "Efficiency",
+              "text": "FIFO loading/unloading in minimum cycle time."
+            },
+            {
+              "title": "Durability & Safety",
+              "text": "Meets nuclear safety regulations and ASME / industrial standards."
+            }
+          ]
+        }
+      ],
+      "why": [
+        {
+          "title": "Versatility",
+          "text": "Material handling, processing, inspection and maintenance."
+        },
+        {
+          "title": "Robust Construction",
+          "text": "Built to endure harsh conditions."
+        },
+        {
+          "title": "Lifecycle Support",
+          "text": "From installation to maintenance."
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    "Defence",
+    "Nuclear",
+    "Railways",
+    "Oil & Gas",
+    "Public Safety",
+    "Transportation",
+    "Education",
+    "Supply Chain / Logistics",
+    "Dairy",
+    "Pharma",
+    "Power Plants",
+    "Infrastructure"
+  ],
+  "certificates": [
+    {
+      "title": "ISO 9001:2015 — Quality Management",
+      "year": "2015",
+      "image": "certificate-1.jpeg"
+    },
+    {
+      "title": "ISO/IEC 20000-1:2018 — IT Service Management",
+      "year": "2018",
+      "image": "certificate-2.jpg"
+    },
+    {
+      "title": "ISO/IEC 27001:2022 — Information Security",
+      "year": "2022",
+      "image": "certificate-3.jpg"
+    }
+  ]
+}

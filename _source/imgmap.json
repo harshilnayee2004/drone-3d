@@ -1,0 +1,1298 @@
+{
+  "vigilbot.jpg": {
+    "base": "vigilbot",
+    "fb": "jpg",
+    "w": 240,
+    "h": 276,
+    "sm": null,
+    "alpha": false
+  },
+  "telescopic-manipulator-1-1536x864.jpg": {
+    "base": "telescopic-manipulator-1-1536x864",
+    "fb": "jpg",
+    "w": 1536,
+    "h": 864,
+    "sm": "telescopic-manipulator-1-1536x864-800.webp",
+    "alpha": false
+  },
+  "whatsapp-image-2024-06-01-at-5-19-54-pm-1.jpg": {
+    "base": "whatsapp-image-2024-06-01-at-5-19-54-pm-1",
+    "fb": "jpg",
+    "w": 592,
+    "h": 421,
+    "sm": null,
+    "alpha": false
+  },
+  "vr-in-defence.jpg": {
+    "base": "vr-in-defence",
+    "fb": "jpg",
+    "w": 933,
+    "h": 517,
+    "sm": "vr-in-defence-800.webp",
+    "alpha": false
+  },
+  "ai-based-accident-prevention-3.jpg": {
+    "base": "ai-based-accident-prevention-3",
+    "fb": "jpg",
+    "w": 359,
+    "h": 448,
+    "sm": null,
+    "alpha": false
+  },
+  "vitality-distress-detection-system-iobt.jpg": {
+    "base": "vitality-distress-detection-system-iobt",
+    "fb": "jpg",
+    "w": 538,
+    "h": 308,
+    "sm": null,
+    "alpha": false
+  },
+  "sor-gui.jpg": {
+    "base": "sor-gui",
+    "fb": "jpg",
+    "w": 758,
+    "h": 428,
+    "sm": null,
+    "alpha": false
+  },
+  "recent-melter-actual-photo-scaled.jpg": {
+    "base": "recent-melter-actual-photo-scaled",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 2133,
+    "sm": "recent-melter-actual-photo-scaled-800.webp",
+    "alpha": false
+  },
+  "tm-adgp.jpg": {
+    "base": "tm-adgp",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 900,
+    "sm": "tm-adgp-800.webp",
+    "alpha": false
+  },
+  "bomb-home-img.jpg": {
+    "base": "bomb-home-img",
+    "fb": "jpg",
+    "w": 1200,
+    "h": 800,
+    "sm": "bomb-home-img-800.webp",
+    "alpha": false
+  },
+  "training-demonstartion-tamilnadu-commado-force-1536x864.jpg": {
+    "base": "training-demonstartion-tamilnadu-commado-force-1536x864",
+    "fb": "jpg",
+    "w": 1536,
+    "h": 864,
+    "sm": "training-demonstartion-tamilnadu-commado-force-1536x864-800.webp",
+    "alpha": false
+  },
+  "33d964dd-0f4c-4872-8400-5a13742e4152.jpg": {
+    "base": "33d964dd-0f4c-4872-8400-5a13742e4152",
+    "fb": "jpg",
+    "w": 864,
+    "h": 993,
+    "sm": "33d964dd-0f4c-4872-8400-5a13742e4152-800.webp",
+    "alpha": false
+  },
+  "valsuraexpo.jpg": {
+    "base": "valsuraexpo",
+    "fb": "jpg",
+    "w": 553,
+    "h": 521,
+    "sm": null,
+    "alpha": false
+  },
+  "dms.jpg": {
+    "base": "dms",
+    "fb": "jpg",
+    "w": 459,
+    "h": 518,
+    "sm": null,
+    "alpha": false
+  },
+  "indian-naval-acadamy.jpg": {
+    "base": "indian-naval-acadamy",
+    "fb": "jpg",
+    "w": 1080,
+    "h": 1080,
+    "sm": "indian-naval-acadamy-800.webp",
+    "alpha": false
+  },
+  "rdas.jpg": {
+    "base": "rdas",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 1200,
+    "sm": "rdas-800.webp",
+    "alpha": false
+  },
+  "5da076c1-d1c5-4121-b3a6-1c9ce695535d.jpg": {
+    "base": "5da076c1-d1c5-4121-b3a6-1c9ce695535d",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 900,
+    "sm": "5da076c1-d1c5-4121-b3a6-1c9ce695535d-800.webp",
+    "alpha": false
+  },
+  "027c6312-6ef7-454d-a728-a9d644b643f0.jpg": {
+    "base": "027c6312-6ef7-454d-a728-a9d644b643f0",
+    "fb": "jpg",
+    "w": 1200,
+    "h": 1600,
+    "sm": "027c6312-6ef7-454d-a728-a9d644b643f0-800.webp",
+    "alpha": false
+  },
+  "10th-anniversary-of-mipl.jpg": {
+    "base": "10th-anniversary-of-mipl",
+    "fb": "jpg",
+    "w": 899,
+    "h": 1032,
+    "sm": "10th-anniversary-of-mipl-800.webp",
+    "alpha": false
+  },
+  "cst.jpg": {
+    "base": "cst",
+    "fb": "jpg",
+    "w": 1261,
+    "h": 1274,
+    "sm": "cst-800.webp",
+    "alpha": false
+  },
+  "our-capabilities-img-12.jpg": {
+    "base": "our-capabilities-img-12",
+    "fb": "jpg",
+    "w": 1200,
+    "h": 800,
+    "sm": "our-capabilities-img-12-800.webp",
+    "alpha": false
+  },
+  "nuclear-decontamination-robot.png": {
+    "base": "nuclear-decontamination-robot",
+    "fb": "png",
+    "w": 1536,
+    "h": 1024,
+    "sm": "nuclear-decontamination-robot-800.webp",
+    "alpha": true
+  },
+  "ndt-oil-gas.jpg": {
+    "base": "ndt-oil-gas",
+    "fb": "jpg",
+    "w": 1080,
+    "h": 720,
+    "sm": "ndt-oil-gas-800.webp",
+    "alpha": false
+  },
+  "fire-fight-1-1536x1021.jpg": {
+    "base": "fire-fight-1-1536x1021",
+    "fb": "jpg",
+    "w": 1536,
+    "h": 1021,
+    "sm": "fire-fight-1-1536x1021-800.webp",
+    "alpha": false
+  },
+  "education-sector-img.jpg": {
+    "base": "education-sector-img",
+    "fb": "jpg",
+    "w": 705,
+    "h": 406,
+    "sm": null,
+    "alpha": false
+  },
+  "whatsapp-image-2024-06-01-at-5-19-53-pm.jpg": {
+    "base": "whatsapp-image-2024-06-01-at-5-19-53-pm",
+    "fb": "jpg",
+    "w": 470,
+    "h": 440,
+    "sm": null,
+    "alpha": false
+  },
+  "vr-simulation-photos-1.jpg": {
+    "base": "vr-simulation-photos-1",
+    "fb": "jpg",
+    "w": 800,
+    "h": 448,
+    "sm": null,
+    "alpha": false
+  },
+  "ndt-boiler.jpg": {
+    "base": "ndt-boiler",
+    "fb": "jpg",
+    "w": 800,
+    "h": 546,
+    "sm": null,
+    "alpha": false
+  },
+  "879af1a8-452b-4fa5-9a74-618b7e58a7ed.jpg": {
+    "base": "879af1a8-452b-4fa5-9a74-618b7e58a7ed",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 900,
+    "sm": "879af1a8-452b-4fa5-9a74-618b7e58a7ed-800.webp",
+    "alpha": false
+  },
+  "office-trip.jpg": {
+    "base": "office-trip",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 960,
+    "sm": "office-trip-800.webp",
+    "alpha": false
+  },
+  "msp03025-e-1.jpg": {
+    "base": "msp03025-e-1",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 1747,
+    "sm": "msp03025-e-1-800.webp",
+    "alpha": false
+  },
+  "trip-2.jpg": {
+    "base": "trip-2",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 960,
+    "sm": "trip-2-800.webp",
+    "alpha": false
+  },
+  "life-mipl-office-trip.jpg": {
+    "base": "life-mipl-office-trip",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 784,
+    "sm": "life-mipl-office-trip-800.webp",
+    "alpha": false
+  },
+  "life-mipl-celebration-with-entier-team.jpg": {
+    "base": "life-mipl-celebration-with-entier-team",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 693,
+    "sm": "life-mipl-celebration-with-entier-team-800.webp",
+    "alpha": false
+  },
+  "01f3fac9-79d3-4915-8018-635424622039.jpg": {
+    "base": "01f3fac9-79d3-4915-8018-635424622039",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 2133,
+    "sm": "01f3fac9-79d3-4915-8018-635424622039-800.webp",
+    "alpha": false
+  },
+  "minirov.jpg": {
+    "base": "minirov",
+    "fb": "jpg",
+    "w": 406,
+    "h": 249,
+    "sm": null,
+    "alpha": false
+  },
+  "our-capabilities-img-12-768x512.jpg": {
+    "base": "our-capabilities-img-12-768x512",
+    "fb": "jpg",
+    "w": 768,
+    "h": 512,
+    "sm": null,
+    "alpha": false
+  },
+  "ndt-robot.png": {
+    "base": "ndt-robot",
+    "fb": "png",
+    "w": 1536,
+    "h": 1024,
+    "sm": "ndt-robot-800.webp",
+    "alpha": true
+  },
+  "firefighting-robot.png": {
+    "base": "firefighting-robot",
+    "fb": "png",
+    "w": 357,
+    "h": 262,
+    "sm": null,
+    "alpha": true
+  },
+  "eod-robot.png": {
+    "base": "eod-robot",
+    "fb": "png",
+    "w": 579,
+    "h": 430,
+    "sm": null,
+    "alpha": true
+  },
+  "crot.png": {
+    "base": "crot",
+    "fb": "png",
+    "w": 624,
+    "h": 468,
+    "sm": null,
+    "alpha": true
+  },
+  "vr-in-oil-gas-1.jpg": {
+    "base": "vr-in-oil-gas-1",
+    "fb": "jpg",
+    "w": 853,
+    "h": 477,
+    "sm": "vr-in-oil-gas-1-800.webp",
+    "alpha": false
+  },
+  "predective-maintainanace.jpg": {
+    "base": "predective-maintainanace",
+    "fb": "jpg",
+    "w": 500,
+    "h": 383,
+    "sm": null,
+    "alpha": false
+  },
+  "industrial-img-3.jpg": {
+    "base": "industrial-img-3",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 1070,
+    "sm": "industrial-img-3-800.webp",
+    "alpha": false
+  },
+  "ingot-unloading-system-img-1.jpg": {
+    "base": "ingot-unloading-system-img-1",
+    "fb": "jpg",
+    "w": 632,
+    "h": 722,
+    "sm": null,
+    "alpha": false
+  },
+  "automatic-basket-placement-system.png": {
+    "base": "automatic-basket-placement-system",
+    "fb": "png",
+    "w": 724,
+    "h": 577,
+    "sm": null,
+    "alpha": true
+  },
+  "ai-based-accident-prevention-1.png": {
+    "base": "ai-based-accident-prevention-1",
+    "fb": "png",
+    "w": 577,
+    "h": 433,
+    "sm": null,
+    "alpha": true
+  },
+  "predictive-maintainace-phot-1536x827.jpg": {
+    "base": "predictive-maintainace-phot-1536x827",
+    "fb": "jpg",
+    "w": 1536,
+    "h": 827,
+    "sm": "predictive-maintainace-phot-1536x827-800.webp",
+    "alpha": false
+  },
+  "ndt-food-industry.jpg": {
+    "base": "ndt-food-industry",
+    "fb": "jpg",
+    "w": 1000,
+    "h": 667,
+    "sm": "ndt-food-industry-800.webp",
+    "alpha": false
+  },
+  "VIGILBOT.jpg": {
+    "base": "vigilbot",
+    "fb": "jpg",
+    "w": 240,
+    "h": 276,
+    "sm": null,
+    "alpha": false
+  },
+  "Nuclear-Decontamination-robot.png": {
+    "base": "nuclear-decontamination-robot",
+    "fb": "png",
+    "w": 285,
+    "h": 256,
+    "sm": null,
+    "alpha": true
+  },
+  "NDT-Boiler.jpg": {
+    "base": "ndt-boiler",
+    "fb": "jpg",
+    "w": 800,
+    "h": 546,
+    "sm": null,
+    "alpha": false
+  },
+  "NDT-Oil-Gas.jpeg": {
+    "base": "ndt-oil-gas",
+    "fb": "jpg",
+    "w": 1080,
+    "h": 720,
+    "sm": "ndt-oil-gas-800.webp",
+    "alpha": false
+  },
+  "NDT-Food-Industry.jpg": {
+    "base": "ndt-food-industry",
+    "fb": "jpg",
+    "w": 1000,
+    "h": 667,
+    "sm": "ndt-food-industry-800.webp",
+    "alpha": false
+  },
+  "Fire-fight-1-1536x1021.jpg": {
+    "base": "fire-fight-1-1536x1021",
+    "fb": "jpg",
+    "w": 1536,
+    "h": 1021,
+    "sm": "fire-fight-1-1536x1021-800.webp",
+    "alpha": false
+  },
+  "MiniROV.jpg": {
+    "base": "minirov",
+    "fb": "jpg",
+    "w": 406,
+    "h": 249,
+    "sm": null,
+    "alpha": false
+  },
+  "Telescopic-Manipulator-1-1536x864.jpg": {
+    "base": "telescopic-manipulator-1-1536x864",
+    "fb": "jpg",
+    "w": 1536,
+    "h": 864,
+    "sm": "telescopic-manipulator-1-1536x864-800.webp",
+    "alpha": false
+  },
+  "TM ADGP.jpeg": {
+    "base": "tm-adgp",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 900,
+    "sm": "tm-adgp-800.webp",
+    "alpha": false
+  },
+  "Training-Demonstartion-@-Tamilnadu-Commado-Force-1536x864.jpg": {
+    "base": "training-demonstartion-tamilnadu-commado-force-1536x864",
+    "fb": "jpg",
+    "w": 1536,
+    "h": 864,
+    "sm": "training-demonstartion-tamilnadu-commado-force-1536x864-800.webp",
+    "alpha": false
+  },
+  "EOD-robot.png": {
+    "base": "eod-robot",
+    "fb": "png",
+    "w": 579,
+    "h": 430,
+    "sm": null,
+    "alpha": true
+  },
+  "CROT.png": {
+    "base": "crot",
+    "fb": "png",
+    "w": 624,
+    "h": 468,
+    "sm": null,
+    "alpha": true
+  },
+  "WhatsApp-Image-2024-06-01-at-5.19.54-PM-1.jpeg": {
+    "base": "whatsapp-image-2024-06-01-at-5-19-54-pm-1",
+    "fb": "jpg",
+    "w": 592,
+    "h": 421,
+    "sm": null,
+    "alpha": false
+  },
+  "WhatsApp-Image-2024-06-01-at-5.19.53-PM.jpeg": {
+    "base": "whatsapp-image-2024-06-01-at-5-19-53-pm",
+    "fb": "jpg",
+    "w": 470,
+    "h": 440,
+    "sm": null,
+    "alpha": false
+  },
+  "VR-in-Defence.png": {
+    "base": "vr-in-defence",
+    "fb": "jpg",
+    "w": 933,
+    "h": 517,
+    "sm": "vr-in-defence-800.webp",
+    "alpha": false
+  },
+  "VR-simulation-photos-1.jpeg": {
+    "base": "vr-simulation-photos-1",
+    "fb": "jpg",
+    "w": 800,
+    "h": 448,
+    "sm": null,
+    "alpha": false
+  },
+  "VR-in-Oil-Gas-1.jpg": {
+    "base": "vr-in-oil-gas-1",
+    "fb": "jpg",
+    "w": 853,
+    "h": 477,
+    "sm": "vr-in-oil-gas-1-800.webp",
+    "alpha": false
+  },
+  "education-sector-img.jpeg": {
+    "base": "education-sector-img",
+    "fb": "jpg",
+    "w": 705,
+    "h": 406,
+    "sm": null,
+    "alpha": false
+  },
+  "Indian Naval Acadamy.png": {
+    "base": "indian-naval-acadamy",
+    "fb": "jpg",
+    "w": 1080,
+    "h": 1080,
+    "sm": "indian-naval-acadamy-800.webp",
+    "alpha": false
+  },
+  "CST.png": {
+    "base": "cst",
+    "fb": "jpg",
+    "w": 1261,
+    "h": 1274,
+    "sm": "cst-800.webp",
+    "alpha": false
+  },
+  "AI-based-accident-prevention-3.jpg": {
+    "base": "ai-based-accident-prevention-3",
+    "fb": "jpg",
+    "w": 359,
+    "h": 448,
+    "sm": null,
+    "alpha": false
+  },
+  "DMS.jpg": {
+    "base": "dms",
+    "fb": "jpg",
+    "w": 459,
+    "h": 518,
+    "sm": null,
+    "alpha": false
+  },
+  "RDAS.jpeg": {
+    "base": "rdas",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 1200,
+    "sm": "rdas-800.webp",
+    "alpha": false
+  },
+  "Predictive-maintainace-phot-1536x827.jpg": {
+    "base": "predictive-maintainace-phot-1536x827",
+    "fb": "jpg",
+    "w": 1536,
+    "h": 827,
+    "sm": "predictive-maintainace-phot-1536x827-800.webp",
+    "alpha": false
+  },
+  "AI-based-accident-prevention-1.png": {
+    "base": "ai-based-accident-prevention-1",
+    "fb": "png",
+    "w": 577,
+    "h": 433,
+    "sm": null,
+    "alpha": false
+  },
+  "Vitality-distress-Detection-system-IoBT.png": {
+    "base": "vitality-distress-detection-system-iobt",
+    "fb": "jpg",
+    "w": 538,
+    "h": 308,
+    "sm": null,
+    "alpha": false
+  },
+  "SOR-GUi.jpeg": {
+    "base": "sor-gui",
+    "fb": "jpg",
+    "w": 758,
+    "h": 428,
+    "sm": null,
+    "alpha": false
+  },
+  "Recent-Melter-Actual-Photo-scaled.jpeg": {
+    "base": "recent-melter-actual-photo-scaled",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 2133,
+    "sm": "recent-melter-actual-photo-scaled-800.webp",
+    "alpha": false
+  },
+  "ingot-unloading-system-img (1).jpg": {
+    "base": "ingot-unloading-system-img-1",
+    "fb": "jpg",
+    "w": 632,
+    "h": 722,
+    "sm": null,
+    "alpha": false
+  },
+  "Automatic-Basket-Placement-System-.png": {
+    "base": "automatic-basket-placement-system",
+    "fb": "png",
+    "w": 724,
+    "h": 577,
+    "sm": null,
+    "alpha": true
+  },
+  "NDT-robot.png": {
+    "base": "ndt-robot",
+    "fb": "png",
+    "w": 251,
+    "h": 223,
+    "sm": null,
+    "alpha": true
+  },
+  "10th-anniversary-of-MIPL.jpg": {
+    "base": "10th-anniversary-of-mipl",
+    "fb": "jpg",
+    "w": 899,
+    "h": 1032,
+    "sm": "10th-anniversary-of-mipl-800.webp",
+    "alpha": false
+  },
+  "ValsuraEXPO.jpg": {
+    "base": "valsuraexpo",
+    "fb": "jpg",
+    "w": 553,
+    "h": 521,
+    "sm": null,
+    "alpha": false
+  },
+  "Life-@-MIPL-Celebration-with-entier-Team.jpeg": {
+    "base": "life-mipl-celebration-with-entier-team",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 693,
+    "sm": "life-mipl-celebration-with-entier-team-800.webp",
+    "alpha": false
+  },
+  "client/client-img-1.png": {
+    "base": "client/client-img-1",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-2.png": {
+    "base": "client/client-img-2",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-3.png": {
+    "base": "client/client-img-3",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-4.png": {
+    "base": "client/client-img-4",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-5.png": {
+    "base": "client/client-img-5",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-6.png": {
+    "base": "client/client-img-6",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-7.png": {
+    "base": "client/client-img-7",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-8.png": {
+    "base": "client/client-img-8",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-9.png": {
+    "base": "client/client-img-9",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-10.png": {
+    "base": "client/client-img-10",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-11.png": {
+    "base": "client/client-img-11",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-12.png": {
+    "base": "client/client-img-12",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-13.png": {
+    "base": "client/client-img-13",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-14.png": {
+    "base": "client/client-img-14",
+    "fb": "png",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-15.jpg": {
+    "base": "client/client-img-15",
+    "fb": "jpg",
+    "w": 300,
+    "h": 150,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-16.png": {
+    "base": "client/client-img-16",
+    "fb": "png",
+    "w": 148,
+    "h": 200,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-17.png": {
+    "base": "client/client-img-17",
+    "fb": "png",
+    "w": 155,
+    "h": 200,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-18.png": {
+    "base": "client/client-img-18",
+    "fb": "png",
+    "w": 176,
+    "h": 200,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-19.png": {
+    "base": "client/client-img-19",
+    "fb": "png",
+    "w": 152,
+    "h": 200,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-20.jpg": {
+    "base": "client/client-img-20",
+    "fb": "jpg",
+    "w": 280,
+    "h": 163,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-21.png": {
+    "base": "client/client-img-21",
+    "fb": "png",
+    "w": 200,
+    "h": 200,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-22.jpg": {
+    "base": "client/client-img-22",
+    "fb": "jpg",
+    "w": 200,
+    "h": 200,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-23.jpg": {
+    "base": "client/client-img-23",
+    "fb": "jpg",
+    "w": 280,
+    "h": 151,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-24.png": {
+    "base": "client/client-img-24",
+    "fb": "png",
+    "w": 154,
+    "h": 200,
+    "sm": null,
+    "alpha": true
+  },
+  "client/client-img-25.jpg": {
+    "base": "client/client-img-25",
+    "fb": "jpg",
+    "w": 206,
+    "h": 200,
+    "sm": null,
+    "alpha": true
+  },
+  "ai-technology.jpeg": {
+    "base": "ai-technology",
+    "fb": "jpg",
+    "w": 705,
+    "h": 1037,
+    "sm": null,
+    "alpha": false
+  },
+  "tm-jalandhar.jpeg": {
+    "base": "tm-jalandhar",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 1081,
+    "sm": "tm-jalandhar-800.webp",
+    "alpha": false
+  },
+  "tm-gp.jpeg": {
+    "base": "tm-gp",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 967,
+    "sm": "tm-gp-800.webp",
+    "alpha": false
+  },
+  "nfsu-tripura.jpg": {
+    "base": "nfsu-tripura",
+    "fb": "jpg",
+    "w": 847,
+    "h": 476,
+    "sm": null,
+    "alpha": false
+  },
+  "mr-simulator.jpeg": {
+    "base": "mr-simulator",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 1069,
+    "sm": "mr-simulator-800.webp",
+    "alpha": false
+  },
+  "tm-cisf.jpeg": {
+    "base": "tm-cisf",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 591,
+    "sm": "tm-cisf-800.webp",
+    "alpha": false
+  },
+  "sapt-shakti-expo.jpeg": {
+    "base": "sapt-shakti-expo",
+    "fb": "jpg",
+    "w": 1080,
+    "h": 1080,
+    "sm": "sapt-shakti-expo-800.webp",
+    "alpha": false
+  },
+  "east-tech-expo.jpeg": {
+    "base": "east-tech-expo",
+    "fb": "jpg",
+    "w": 1080,
+    "h": 1080,
+    "sm": "east-tech-expo-800.webp",
+    "alpha": false
+  },
+  "ai-based-system.jpg": {
+    "base": "ai-based-system",
+    "fb": "jpg",
+    "w": 1200,
+    "h": 1600,
+    "sm": "ai-based-system-800.webp",
+    "alpha": false
+  },
+  "drone-banner.jpg": {
+    "base": "drone-banner",
+    "fb": "jpg",
+    "w": 1500,
+    "h": 556,
+    "sm": "drone-banner-800.webp",
+    "alpha": false
+  },
+  "drone-banner.png": {
+    "base": "drone-banner",
+    "fb": "png",
+    "w": 1024,
+    "h": 1024,
+    "sm": "drone-banner-800.webp",
+    "alpha": true
+  },
+  "dockcleaning-robot.png": {
+    "base": "dockcleaning-robot",
+    "fb": "png",
+    "w": 1536,
+    "h": 1024,
+    "sm": "dockcleaning-robot-800.webp",
+    "alpha": true
+  },
+  "vr-controlled-robot.png": {
+    "base": "vr-controlled-robot",
+    "fb": "png",
+    "w": 1536,
+    "h": 1024,
+    "sm": "vr-controlled-robot-800.webp",
+    "alpha": true
+  },
+  "minirov.png": {
+    "base": "minirov",
+    "fb": "png",
+    "w": 1024,
+    "h": 1024,
+    "sm": "minirov-800.webp",
+    "alpha": true
+  },
+  "eod-robot-img.png": {
+    "base": "eod-robot-img",
+    "fb": "png",
+    "w": 551,
+    "h": 452,
+    "sm": null,
+    "alpha": true
+  },
+  "crot-system.png": {
+    "base": "crot-system",
+    "fb": "png",
+    "w": 545,
+    "h": 468,
+    "sm": null,
+    "alpha": true
+  },
+  "ndt-boiler-inspection.jpg": {
+    "base": "ndt-boiler-inspection",
+    "fb": "jpg",
+    "w": 800,
+    "h": 546,
+    "sm": null,
+    "alpha": false
+  },
+  "ndt-oil-gas.jpeg": {
+    "base": "ndt-oil-gas",
+    "fb": "jpg",
+    "w": 1080,
+    "h": 720,
+    "sm": "ndt-oil-gas-800.webp",
+    "alpha": false
+  },
+  "underwater-rov.png": {
+    "base": "underwater-rov",
+    "fb": "png",
+    "w": 1536,
+    "h": 1024,
+    "sm": "underwater-rov-800.webp",
+    "alpha": true
+  },
+  "underwater-rov-1.jpeg": {
+    "base": "underwater-rov-1",
+    "fb": "jpg",
+    "w": 592,
+    "h": 421,
+    "sm": null,
+    "alpha": false
+  },
+  "underwater-rov-2.jpeg": {
+    "base": "underwater-rov-2",
+    "fb": "jpg",
+    "w": 470,
+    "h": 440,
+    "sm": null,
+    "alpha": false
+  },
+  "telescopic-manipulator.jpeg": {
+    "base": "telescopic-manipulator",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 900,
+    "sm": "telescopic-manipulator-800.webp",
+    "alpha": false
+  },
+  "telescopic-manipulator-demo.jpeg": {
+    "base": "telescopic-manipulator-demo",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 900,
+    "sm": "telescopic-manipulator-demo-800.webp",
+    "alpha": false
+  },
+  "divyachakshu.jpg": {
+    "base": "divyachakshu",
+    "fb": "jpg",
+    "w": 1080,
+    "h": 1080,
+    "sm": "divyachakshu-800.webp",
+    "alpha": false
+  },
+  "day&night-view.png": {
+    "base": "day-night-view",
+    "fb": "jpg",
+    "w": 607,
+    "h": 371,
+    "sm": null,
+    "alpha": false
+  },
+  "railway-ina.jpeg": {
+    "base": "railway-ina",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 1200,
+    "sm": "railway-ina-800.webp",
+    "alpha": false
+  },
+  "qualitysystem.png": {
+    "base": "qualitysystem",
+    "fb": "jpg",
+    "w": 1536,
+    "h": 1024,
+    "sm": "qualitysystem-800.webp",
+    "alpha": false
+  },
+  "ppe-detection.jpg": {
+    "base": "ppe-detection",
+    "fb": "jpg",
+    "w": 1080,
+    "h": 1080,
+    "sm": "ppe-detection-800.webp",
+    "alpha": false
+  },
+  "hhti_img.jpeg": {
+    "base": "hhti-img",
+    "fb": "jpg",
+    "w": 827,
+    "h": 428,
+    "sm": null,
+    "alpha": false
+  },
+  "virtual-tour.jpeg": {
+    "base": "virtual-tour",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 752,
+    "sm": "virtual-tour-800.webp",
+    "alpha": false
+  },
+  "driving-sim-1.jpg": {
+    "base": "driving-sim-1",
+    "fb": "jpg",
+    "w": 1283,
+    "h": 870,
+    "sm": "driving-sim-1-800.webp",
+    "alpha": false
+  },
+  "tank.png": {
+    "base": "tank",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 901,
+    "sm": "tank-800.webp",
+    "alpha": false
+  },
+  "iobt-collage.jpg": {
+    "base": "iobt-collage",
+    "fb": "jpg",
+    "w": 1142,
+    "h": 1055,
+    "sm": "iobt-collage-800.webp",
+    "alpha": false
+  },
+  "iobt-system.jpg": {
+    "base": "iobt-system",
+    "fb": "jpg",
+    "w": 1000,
+    "h": 645,
+    "sm": "iobt-system-800.webp",
+    "alpha": false
+  },
+  "melter-system.jpg": {
+    "base": "melter-system",
+    "fb": "jpg",
+    "w": 410,
+    "h": 303,
+    "sm": null,
+    "alpha": false
+  },
+  "melter-system2.jpg": {
+    "base": "melter-system2",
+    "fb": "jpg",
+    "w": 410,
+    "h": 204,
+    "sm": null,
+    "alpha": false
+  },
+  "special-purpose-machine.jpg": {
+    "base": "special-purpose-machine",
+    "fb": "jpg",
+    "w": 800,
+    "h": 200,
+    "sm": null,
+    "alpha": false
+  },
+  "special-purpose-machine-1.jpeg": {
+    "base": "special-purpose-machine-1",
+    "fb": "jpg",
+    "w": 1200,
+    "h": 1600,
+    "sm": "special-purpose-machine-1-800.webp",
+    "alpha": false
+  },
+  "special-purpose-machine-2.jpg": {
+    "base": "special-purpose-machine-2",
+    "fb": "jpg",
+    "w": 412,
+    "h": 498,
+    "sm": null,
+    "alpha": false
+  },
+  "special-purpose-machine-3.png": {
+    "base": "special-purpose-machine-3",
+    "fb": "jpg",
+    "w": 1536,
+    "h": 1024,
+    "sm": "special-purpose-machine-3-800.webp",
+    "alpha": false
+  },
+  "industrial-automation-1.jpeg": {
+    "base": "industrial-automation-1",
+    "fb": "jpg",
+    "w": 758,
+    "h": 428,
+    "sm": null,
+    "alpha": false
+  },
+  "industrial-automation-system.jpg": {
+    "base": "industrial-automation-system",
+    "fb": "jpg",
+    "w": 1200,
+    "h": 334,
+    "sm": "industrial-automation-system-800.webp",
+    "alpha": false
+  },
+  "industrial-spm-machine.png": {
+    "base": "industrial-spm-machine",
+    "fb": "png",
+    "w": 1024,
+    "h": 930,
+    "sm": "industrial-spm-machine-800.webp",
+    "alpha": true
+  },
+  "certificate-1.jpeg": {
+    "base": "certificate-1",
+    "fb": "jpg",
+    "w": 1152,
+    "h": 1600,
+    "sm": "certificate-1-800.webp",
+    "alpha": false
+  },
+  "certificate-2.jpg": {
+    "base": "certificate-2",
+    "fb": "jpg",
+    "w": 396,
+    "h": 510,
+    "sm": null,
+    "alpha": false
+  },
+  "certificate-3.jpg": {
+    "base": "certificate-3",
+    "fb": "jpg",
+    "w": 385,
+    "h": 503,
+    "sm": null,
+    "alpha": false
+  },
+  "christmas-celebration.jpeg": {
+    "base": "christmas-celebration",
+    "fb": "jpg",
+    "w": 1040,
+    "h": 780,
+    "sm": "christmas-celebration-800.webp",
+    "alpha": false
+  },
+  "independence-celebration.jpeg": {
+    "base": "independence-celebration",
+    "fb": "jpg",
+    "w": 960,
+    "h": 1019,
+    "sm": "independence-celebration-800.webp",
+    "alpha": false
+  },
+  "about-us-team-1.jpg": {
+    "base": "about-us-team-1",
+    "fb": "jpg",
+    "w": 1465,
+    "h": 1600,
+    "sm": "about-us-team-1-800.webp",
+    "alpha": false
+  },
+  "about-us-team-2.jpeg": {
+    "base": "about-us-team-2",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 960,
+    "sm": "about-us-team-2-800.webp",
+    "alpha": false
+  },
+  "about-us-team-3.jpeg": {
+    "base": "about-us-team-3",
+    "fb": "jpg",
+    "w": 1280,
+    "h": 784,
+    "sm": "about-us-team-3-800.webp",
+    "alpha": false
+  },
+  "about-us-team-4.jpeg": {
+    "base": "about-us-team-4",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 613,
+    "sm": "about-us-team-4-800.webp",
+    "alpha": false
+  },
+  "about-us-team-5.jpg": {
+    "base": "about-us-team-5",
+    "fb": "jpg",
+    "w": 1200,
+    "h": 1600,
+    "sm": "about-us-team-5-800.webp",
+    "alpha": false
+  },
+  "about-us-img.png": {
+    "base": "about-us-img",
+    "fb": "jpg",
+    "w": 1600,
+    "h": 901,
+    "sm": "about-us-img-800.webp",
+    "alpha": false
+  }
+}

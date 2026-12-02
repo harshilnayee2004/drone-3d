@@ -1,8 +1,9 @@
 import json, os, html, urllib.parse
-OUT='/workspace/MIPL-website-v2'
-C=json.load(open('/workspace/mipl-mockup/antigravity/content.json'))
-IM=json.load(open('/workspace/mipl-site-src/imgmap.json'))
-P=json.load(open('/workspace/MIPL-logo-fix/work/P.json'))
+SRC=os.path.dirname(os.path.abspath(__file__))
+OUT=os.path.dirname(SRC)
+C=json.load(open(os.path.join(SRC,'content.json'),encoding='utf-8'))
+IM=json.load(open(os.path.join(SRC,'imgmap.json'),encoding='utf-8'))
+P=json.load(open(os.path.join(SRC,'P.json'),encoding='utf-8'))
 DOMAIN='https://miplsolns.com/'
 e=lambda s: html.escape(str(s),quote=True)
 YEAR=2026
@@ -39,46 +40,53 @@ first=lambda s: s.split('. ')[0].rstrip('.')+'.'
 LINES=[
  dict(slug='robotics',title='Robotics',short='Robotics',cat='robotics',hero='VIGILBOT.jpg',
    intro=rob['intro'],summary=caps['robotics']['summary'],products=[p for p in rob['products'] if p['id']!='underwater-rov'],
-   gallery=['Nuclear-Decontamination-robot.png','our-capabilities-img-12.jpg','NDT-Boiler.jpg','NDT-Oil-Gas.jpeg','NDT-Food-Industry.jpg','Fire-fight-1-1536x1021.jpg','MiniROV.jpg'],
+   gallery=['nuclear-decontamination-robot.png','dockcleaning-robot.png','vr-controlled-robot.png','minirov.png','our-capabilities-img-12.jpg','ndt-robot.png','ndt-boiler-inspection.jpg','ndt-oil-gas.jpeg','ndt-food-industry.jpg','Fire-fight-1-1536x1021.jpg','MiniROV.jpg'],
    kw=['Robotic','Robot'],sectors=['Defence','Nuclear','Oil & Gas','Public Safety','Infrastructure']),
  dict(slug='bomb-detection-disposal',title='Bomb Detection & Disposal',short='BDDS',cat='bdds',hero='Telescopic-Manipulator-1-1536x864.jpg',
    intro=caps['bdds']['summary'],summary='Remote tools that let bomb disposal squads handle suspicious objects from a safe distance.',products=cats['bdds']['products'],
-   gallery=['TM ADGP.jpeg','Training-Demonstartion-@-Tamilnadu-Commado-Force-1536x864.jpg','bomb-home-img.jpg','EOD-robot.png','CROT.png'],
+   gallery=['telescopic-manipulator.jpeg','telescopic-manipulator-demo.jpeg','TM ADGP.jpeg','tm-gp.jpeg','tm-cisf.jpeg','tm-jalandhar.jpeg','Training-Demonstartion-@-Tamilnadu-Commado-Force-1536x864.jpg','bomb-home-img.jpg','eod-robot-img.png','crot-system.png'],
    kw=['Telescopic'],related=('robotics','MiniROV – EOD Robot',minirov['description']),sectors=['Defence','Public Safety']),
- dict(slug='underwater-rov',title='Underwater ROV',short='Underwater ROV',cat='robotics',hero='WhatsApp-Image-2024-06-01-at-5.19.54-PM-1.jpeg',
-   intro=uw['description'],summary=first(uw['description']),products=[uw],gallery=['WhatsApp-Image-2024-06-01-at-5.19.53-PM.jpeg'],kw=[],sectors=['Defence','Infrastructure','Public Safety']),
+ dict(slug='drones-uav',title='Drones & UAV',short='Drones & UAV',cat='drones-uav',hero='drone-banner.jpg',
+   intro=cats['drones-uav']['intro'],summary=caps['drones-uav']['summary'],lead=cats['drones-uav'].get('lead'),products=cats['drones-uav']['products'],
+   gallery=['drone-banner.jpg','drone-banner.png','tank.png'],
+   kw=['Drone'],sectors=['Defence','Public Safety']),
+ dict(slug='underwater-rov',title='Underwater ROV',short='Underwater ROV',cat='robotics',hero='underwater-rov.png',
+   intro=uw['description'],summary=first(uw['description']),products=[uw],gallery=['underwater-rov-1.jpeg','underwater-rov-2.jpeg','WhatsApp-Image-2024-06-01-at-5.19.54-PM-1.jpeg','WhatsApp-Image-2024-06-01-at-5.19.53-PM.jpeg'],kw=['Underwater','Fisheries'],sectors=['Defence','Infrastructure','Public Safety']),
  dict(slug='vr-ar',title='VR & AR Simulations',short='VR & AR',cat='vr-ar',hero='VR-in-Defence.png',
    intro=cats['vr-ar']['intro'],summary=caps['vr-ar']['summary'],products=cats['vr-ar']['products'],why=cats['vr-ar'].get('why'),lead=cats['vr-ar'].get('lead'),
-   gallery=['VR-simulation-photos-1.jpeg','VR-in-Oil-Gas-1.jpg','education-sector-img.jpeg','Indian Naval Acadamy.png','CST.png','5da076c1-d1c5-4121-b3a6-1c9ce695535d.jpg'],
-   kw=['VR'],sectors=['Defence','Nuclear','Oil & Gas','Education','Supply Chain / Logistics','Railways']),
+   gallery=['mr-simulator.jpeg','nfsu-tripura.jpg','hhti_img.jpeg','virtual-tour.jpeg','driving-sim-1.jpg','tank.png','VR-simulation-photos-1.jpeg','VR-in-Oil-Gas-1.jpg','education-sector-img.jpeg','Indian Naval Acadamy.png','CST.png','5da076c1-d1c5-4121-b3a6-1c9ce695535d.jpg'],
+   kw=['VR','Mixed Reality'],sectors=['Defence','Nuclear','Oil & Gas','Education','Supply Chain / Logistics','Railways']),
  dict(slug='ai-ml',title='AI & Machine Learning',short='AI & ML',cat='ai-ml',hero='AI-based-accident-prevention-3.jpg',
    intro=cats['ai-ml']['intro'],summary=caps['ai-ml']['summary'],products=cats['ai-ml']['products'],
-   gallery=['DMS.jpg','RDAS.jpeg','Predictive-maintainace-phot-1536x827.jpg','027c6312-6ef7-454d-a728-a9d644b643f0.jpg','AI-based-accident-prevention-1.png'],
-   kw=['AI ','RDAS','AI-based','AI based'],sectors=['Defence','Railways','Transportation','Oil & Gas']),
+   gallery=['ai-technology.jpeg','divyachakshu.jpg','railway-ina.jpeg','day&night-view.png','qualitysystem.png','ai-based-system.jpg','ppe-detection.jpg','DMS.jpg','RDAS.jpeg','Predictive-maintainace-phot-1536x827.jpg','027c6312-6ef7-454d-a728-a9d644b643f0.jpg','AI-based-accident-prevention-1.png'],
+   kw=['AI','RDAS'],sectors=['Defence','Railways','Transportation','Oil & Gas','Public Safety']),
  dict(slug='iobt',title='IoBT — Internet of Battle Things',short='IoBT',cat='iobt',hero='Vitality-distress-Detection-system-IoBT.png',
    intro='Connected, wearable systems that keep commanders aware of the health, status and location of their teams in the field.',
-   summary='Wearable systems that report the health, threats and location of personnel in real time.',products=cats['iobt']['products'],gallery=[],kw=[],sectors=['Defence','Public Safety'],generic_intro=True),
- dict(slug='industrial-automation',title='Industrial Automation',short='Automation',cat='industrial-automation',hero='SOR-GUi.jpeg',
-   intro=cats['industrial-automation']['intro'],summary=cats['industrial-automation']['intro'],products=cats['industrial-automation']['products'],gallery=['industrial-img-3.jpg'],kw=[],sectors=['Nuclear','Oil & Gas']),
- dict(slug='special-purpose-machinery',title='Special Purpose Machinery',short='SPM',cat='spm',hero='Recent-Melter-Actual-Photo-scaled.jpeg',
+   summary='Wearable systems that report the health, threats and location of personnel in real time.',products=cats['iobt']['products'],
+   gallery=['Vitality-distress-Detection-system-IoBT.png','iobt-system.jpg','iobt-collage.jpg'],kw=[],sectors=['Defence','Public Safety'],generic_intro=True),
+ dict(slug='industrial-automation',title='Industrial Automation',short='Automation',cat='industrial-automation',hero='industrial-automation-system.jpg',
+   intro=cats['industrial-automation']['intro'],summary=cats['industrial-automation']['intro'],products=cats['industrial-automation']['products'],
+   gallery=['industrial-automation-1.jpeg','industrial-automation-system.jpg','SOR-GUi.jpeg','melter-system.jpg','melter-system2.jpg','industrial-img-3.jpg'],kw=[],sectors=['Nuclear','Oil & Gas']),
+ dict(slug='special-purpose-machinery',title='Special Purpose Machinery',short='SPM',cat='spm',hero='melter-system.jpg',
    intro=cats['spm']['intro'],summary=first(cats['spm']['intro']),products=cats['spm']['products'],why=cats['spm'].get('why'),
-   gallery=['ingot-unloading-system-img (1).jpg','Automatic-Basket-Placement-System-.png'],kw=[],sectors=['Nuclear','Infrastructure']),
+   gallery=['melter-system.jpg','melter-system2.jpg','special-purpose-machine.jpg','special-purpose-machine-1.jpeg','special-purpose-machine-2.jpg','special-purpose-machine-3.png','industrial-spm-machine.png','ingot-unloading-system-img (1).jpg','Automatic-Basket-Placement-System-.png'],kw=[],sectors=['Nuclear','Infrastructure']),
 ]
 for i,L in enumerate(LINES): L['n']=i+1
 
 # showcase: one hero product per line
-SHOW=[('Telescopic Manipulator','Bomb Detection & Disposal','Telescopic-Manipulator-1-1536x864.jpg','bomb-detection-disposal'),
+SHOW=[('Telescopic Manipulator','Bomb Detection & Disposal','telescopic-manipulator.jpeg','bomb-detection-disposal'),
+ ('NANO FLY X & UAV','Drones & UAV','drone-banner.jpg','drones-uav'),
  ('VIGILBOT','Robotics','VIGILBOT.jpg','robotics'),
- ('Underwater ROV','Underwater ROV','WhatsApp-Image-2024-06-01-at-5.19.54-PM-1.jpeg','underwater-rov'),
- ('VR Simulators','VR & AR','VR-in-Defence.png','vr-ar'),
- ('Accident Prevention','AI & ML','AI-based-accident-prevention-3.jpg','ai-ml'),
+ ('Underwater ROV','Underwater ROV','underwater-rov.png','underwater-rov'),
+ ('VR & MR Simulators','VR & AR','mr-simulator.jpeg','vr-ar'),
+ ('AI Divyachakshu & RDAS','AI & ML','divyachakshu.jpg','ai-ml'),
  ('Vitality & Distress Detection','IoBT','Vitality-distress-Detection-system-IoBT.png','iobt'),
- ('Shut-off Rod Automation','Industrial Automation','SOR-GUi.jpeg','industrial-automation'),
- ('Melter Dismantling System','Special Purpose Machinery','Recent-Melter-Actual-Photo-scaled.jpeg','special-purpose-machinery')]
-SECTOR_IMG={'Defence':'VR-in-Defence.png','Nuclear':'Nuclear-Decontamination-robot.png','Railways':'RDAS.jpeg','Oil & Gas':'NDT-Oil-Gas.jpeg',
+ ('Shut-off Rod Automation','Industrial Automation','industrial-automation-1.jpeg','industrial-automation'),
+ ('Melter Dismantling System','Special Purpose Machinery','melter-system.jpg','special-purpose-machinery')]
+SECTOR_IMG={'Defence':'VR-in-Defence.png','Nuclear':'Nuclear-Decontamination-robot.png','Railways':'railway-ina.jpeg','Oil & Gas':'NDT-Oil-Gas.jpeg',
  'Public Safety':'Fire-fight-1-1536x1021.jpg','Transportation':'AI-based-accident-prevention-3.jpg','Education':'education-sector-img.jpeg',
- 'Supply Chain / Logistics':'VR-simulation-photos-1.jpeg','Dairy':'NDT-Food-Industry.jpg','Pharma':'NDT-robot.png','Power Plants':'NDT-Boiler.jpg','Infrastructure':'WhatsApp-Image-2024-06-01-at-5.19.53-PM.jpeg'}
+ 'Supply Chain / Logistics':'VR-simulation-photos-1.jpeg','Dairy':'NDT-Food-Industry.jpg','Pharma':'NDT-robot.png','Power Plants':'ndt-boiler-inspection.jpg','Infrastructure':'underwater-rov-1.jpeg'}
 EVENTS=C['events']; CLIENTS=C['clients']; CO=C['company']; CT=C['contact']
-def client_img(c): return rel_of(c['logo']).replace('client/','client/') if False else 'client/'+rel_of(c['logo']).split('/')[-1]
+def client_img(c): return ('client/'+rel_of(c['logo']).split('/')[-1]) if c.get('logo') else ''
 def cname(c): return c['name'].replace(' (identified from emblem; please confirm)','')
 

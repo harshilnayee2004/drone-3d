@@ -1,15 +1,16 @@
 import json, os, re, sys, base64
-sys.path.insert(0,'/workspace/mipl-v2-src')
+SRC=os.path.dirname(os.path.abspath(__file__))
+OUT=os.path.dirname(SRC)
+sys.path.insert(0,SRC)
 from data import *
-OUT='/workspace/MIPL-website-v2'
-SRC='/workspace/mipl-v2-src'
 # ---- assets: css with fonts, js ----
-css=open(SRC+'/v2.css').read()
+css=open(os.path.join(SRC,'v2.css'),encoding='utf-8').read()
 for k,f in [('FONT_geistmono','geistmono'),('FONT_geist','geist'),('FONT_iserifi','iserif-i'),('FONT_iserif','iserif')]:
-    css=css.replace(k,'data:font/woff2;base64,'+base64.b64encode(open(f'{SRC}/fonts/{f}.woff2','rb').read()).decode())
-open(OUT+'/assets/css/v2.css','w').write(css)
+    css=css.replace(k,'data:font/woff2;base64,'+base64.b64encode(open(os.path.join(SRC,'fonts',f'{f}.woff2'),'rb').read()).decode())
+open(os.path.join(OUT,'assets','css','v2.css'),'w',encoding='utf-8').write(css)
 for f in ['v2.js','v2-3d.js']:
-    if os.path.exists(f'{SRC}/{f}'): open(f'{OUT}/assets/js/{f}','w').write(open(f'{SRC}/{f}').read())
+    fp=os.path.join(SRC,f)
+    if os.path.exists(fp): open(os.path.join(OUT,'assets','js',f),'w',encoding='utf-8').write(open(fp,encoding='utf-8').read())
 
 # ---- sector tagging from text ----
 SECT=[('Defence',r'defen[cs]e|army|military|navy|naval|air force|forces|combat|battle|eod|ied|bomb|lac posts|ammunition|paramilitary'),
@@ -38,7 +39,7 @@ IDX+=[dict(t=LN(L),u=f'products/{L["slug"]}.html',k='Product line',s=L['summary'
 IDX+=[dict(t=x['p']['name'],u=f'products/{x["L"]["slug"]}.html#{x["p"]["id"]}',k=LN(x['L']),s=' '.join(x['tags'])+' '+x['p'].get('description','')[:160]) for x in ALLP]
 IDX+=[dict(t=f'{s} solutions',u=f'products.html?sector={s}',k='Sector') for s in SECTORS]
 IDX+=[dict(t=CT['email'],u='mailto:'+CT['email'],k='Email'),dict(t=CT['mobile'],u='tel:+919727388634',k='Phone')]
-open(OUT+'/assets/js/search-index.js','w').write('window.MIPL_INDEX='+json.dumps(IDX,ensure_ascii=False)+';')
+open(os.path.join(OUT,'assets','js','search-index.js'),'w',encoding='utf-8').write('window.MIPL_INDEX='+json.dumps(IDX,ensure_ascii=False)+';')
 
 # ---- chrome ----
 NAVL=[('products.html','Products'),('about.html','About'),('clients.html','Clients'),('careers.html','Careers')]
@@ -90,7 +91,7 @@ def scripts(R,three=False):
 def page(fn,title,desc,body,R='',cur='',theme='light',extra='',sticky=True,three=False):
     path=fn if fn!='index.html' else ''
     doc=head(title,desc,R,path,theme)+f'\n<body>\n<div id="prog" aria-hidden="true"></div><div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>{extra}{nav(R,cur)}\n<main id="main" tabindex="-1">{body}</main>\n{footer(R)}\n{chrome(R,sticky)}\n{scripts(R,three)}\n</body></html>'
-    p=os.path.join(OUT,fn); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w').write(doc)
+    p=os.path.join(OUT,fn); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(doc)
 def band(R,label,title,href,btn):
     return f'<div class="band" data-up><div><p class="mono">{label}</p><h2 class="h-m" style="margin-top:14px;max-width:820px">{title}</h2></div><a class="btn solid magnetic" href="{href}"><span class="lbl">{btn}</span> <span class="ar">→</span></a></div>'
 def pcard(x,R):
@@ -99,12 +100,19 @@ def pcard(x,R):
     return (f'<a class="pcard" data-tilt href="{R}products/{L["slug"]}.html#{p["id"]}" data-line="{L["slug"]}" data-sectors="{e("|".join(x["tags"]))}" data-text="{e(txt)}">'
             f'<div class="ph" data-cursor="Open">{pic(x["img"],p["name"],R,sizes="(max-width:560px) 100vw, (max-width:1100px) 50vw, 30vw")}</div><div class="tx"><span class="mono">{e(LN(L))}</span><h3>{e(p["name"])}</h3>'
             f'<p>{e(first(p.get("description","")))}</p><div class="ft"><span class="chips">{"".join(f"<span class=chip>{e(t)}</span>" for t in x["tags"][:2])}</span><span aria-hidden="true">↗</span></div></div></a>')
+def client_tile(c,R=''):
+    nm=e(cname(c))
+    if c.get('logo'):
+        b=IM[client_img(c)]['base'].split('/')[-1]
+        lg=f'<span class="lg"><img src="{R}assets/img/client/{b}.webp" alt="{nm}" width="140" height="70" loading="lazy"></span>'
+    else:
+        lg=f'<span class="lg lg-text"><span>{nm}</span></span>'
+    return f'<div class="lw" tabindex="0">{lg}<span class="nm">{nm}</span></div>'
 def htl(R):
     nodes=[dict(y='2014',t=f'Maharshi Industries is founded in Ahmedabad as part of the {CO["group"]}.',img=None)]
     evs=sorted(EVENTS,key=lambda e:e['year'])
     for ev in evs:
         nodes.append(dict(y=str(ev['year']),t=ev['title'],img=ev['image']))
-        if ev is [x for x in evs if x['year']==2024][-1]: nodes.append(dict(y='2024',t='MIPL celebrates its 10th anniversary with the whole team.',img='10th-anniversary-of-MIPL.jpg'))
     out=''; seen=set()
     for n in nodes:
         yr_cls='yr yr-sub' if n['y'] in seen else 'yr'; yr_txt=f'· {n["y"]}' if n['y'] in seen else n['y']; seen.add(n['y'])
@@ -123,12 +131,12 @@ def build_index():
 <div class="ph">{pic(L["hero"],LN(L),R,sizes="(max-width:900px) 100vw, 55vw")}</div></article>''' for i,L in enumerate(LINES))
     ring=''.join(f'<a class="rc" href="products/{s[3]}.html" style="--k:{i}"><span class="rph" data-cursor="Open">{pic(s[2],s[0],R,sizes="320px")}</span><span class="rtx"><span class="mono">{i+1:02d} · {e(s[1])}</span><b>{e(s[0])}</b></span></a>' for i,s in enumerate(SHOW))
     sect=''.join(f'<li><a href="products.html?sector={e(s)}" data-reveal-img="{full(SECTOR_IMG.get(s,"NDT-Boiler.jpg"),R)}"><span class="mono">{i+1:02d}</span><span class="t">{e(s)}</span><span class="go mono">{sum(1 for x in ALLP if s in x["tags"])} solutions ↗</span><span class="thumb">{pic(SECTOR_IMG.get(s,"NDT-Boiler.jpg"),"",R,sizes="100vw")}</span></a></li>' for i,s in enumerate(SECTORS))
-    wall=''.join(f'<div class="lw" tabindex="0"><span class="lg"><img src="assets/img/client/{IM[client_img(c)]["base"].split("/")[-1]}.webp" alt="{e(cname(c))}" width="140" height="70" loading="lazy"></span><span class="nm">{e(cname(c))}</span></div>' for c in CLIENTS)
+    wall=''.join(client_tile(c,R) for c in CLIENTS)
     vm=''.join(f'<span>{e(LN(L))}</span>' if i%2==0 else f'<span class="serif">{e(LN(L))}</span>' for i,L in enumerate(LINES))
     body=f'''
 <section class="hero" data-theme="light"><div class="wrap"><div class="top"><div><p class="pill mono fade-in" style="margin-bottom:26px">Maharshi Industries · Since 2014</p>
 <h1 class="h-xl" data-hsplit>Solution for a <span class="serif">smarter</span> world<span class="red">.</span></h1></div>
-<div class="meta fade-in"><p class="mono">Robotics · BDDS · ROV · AR/VR<br>AI/ML · IoBT · Automation · SPM</p><p class="mono">Ahmedabad, India</p></div></div>
+<div class="meta fade-in"><p class="mono">Robotics · BDDS · Drones · ROV<br>AR/VR · AI/ML · IoBT · Automation · SPM</p><p class="mono">Ahmedabad, India</p></div></div>
 <div class="ctas fade-in"><a class="btn solid magnetic" href="products.html"><span class="lbl">Find a solution</span> <span class="ar">→</span></a><button class="btn magnetic" type="button" data-cmdk><span class="lbl">Quick search</span> <kbd class="mono" style="margin-left:4px">Ctrl K</kbd></button></div></div>
 <div class="hmask"><div class="frame"><video autoplay muted loop playsinline preload="auto" poster="assets/video/poster.jpg" aria-hidden="true"><source src="assets/video/home-720.mp4" type="video/mp4" media="(max-width: 900px)"><source src="assets/video/home.mp4" type="video/mp4"></video></div>
 <div class="cap"><p class="h-s">Robots, simulators and intelligent machines for the places people shouldn't have to go.</p><p class="mono">Scroll ↓</p></div></div></section>
@@ -137,7 +145,7 @@ def build_index():
 <p class="fill" data-fill>MIPL designs, integrates and delivers robotics, AI/ML, AR/VR and automation for <span class="serif">defence, nuclear, railways, oil &amp; gas</span> and public safety, from Ahmedabad since 2014.</p></div>
 <div class="vmarq" style="margin-top:clamp(70px,12vh,130px)" aria-hidden="true"><div class="vtrack">{vm}{vm}</div></div></section>
 
-<section class="sec" data-theme="light" id="lines"><div class="wrap"><div class="shead"><div><p class="pill mono">(02) Eight product lines</p><h2 class="h-l" data-split>Built for <span class="serif">critical</span> work.</h2></div><p class="lead" data-up>Scroll through all eight lines. Each card stacks on the last, from robotics to machinery built for the nuclear sector.</p></div>
+<section class="sec" data-theme="light" id="lines"><div class="wrap"><div class="shead"><div><p class="pill mono">(02) Nine product lines</p><h2 class="h-l" data-split>Built for <span class="serif">critical</span> work.</h2></div><p class="lead" data-up>Scroll through all nine lines. Each card stacks on the last, from robotics and UAVs to machinery built for the nuclear sector.</p></div>
 <div class="stack">{stack}</div></div></section>
 
 <section class="sec" data-theme="dark" id="lineup"><div class="wrap"><div class="shead"><div><p class="pill mono">(03) The lineup</p><h2 class="h-l" data-split>One from <span class="serif">every</span> line.</h2></div>
@@ -154,8 +162,8 @@ def build_index():
 <div class="ex-callout" style="right:4%;top:50%;text-align:right"><b>6 h</b>Continuous operation on a Li-ion battery</div><div class="ex-callout" style="left:4%;bottom:6%;opacity:0" aria-hidden="true"></div></div></div></section>
 
 <section class="sec counts-sec" data-theme="blue" id="numbers"><div class="p3d" data-3d="particles" aria-hidden="true"></div><div class="wrap" style="position:relative"><p class="pill mono" style="margin-bottom:30px">(05) By the numbers</p>
-<div class="counts" data-stagger><div><p class="mono">Founded</p><p class="n" data-to="2014" data-from="1990">2014</p><p>Ahmedabad, Gujarat.</p></div><div><p class="mono">Product lines</p><p class="n" data-to="8">8</p><p>One team across robotics, AI, AR/VR and machinery.</p></div>
-<div><p class="mono">Clients</p><p class="n" data-to="15">15</p><p>Defence, nuclear, research and railway organisations.</p></div><div><p class="mono">Sectors served</p><p class="n" data-to="{len(C["sectors"])}">{len(C["sectors"])}</p><p>From defence and nuclear to dairy and pharma.</p></div></div></div></section>
+<div class="counts" data-stagger><div><p class="mono">Founded</p><p class="n" data-to="2014" data-from="1990">2014</p><p>Ahmedabad, Gujarat.</p></div><div><p class="mono">Product lines</p><p class="n" data-to="{len(LINES)}">{len(LINES)}</p><p>One team across robotics, drones, AI, AR/VR and machinery.</p></div>
+<div><p class="mono">Clients</p><p class="n" data-to="{len(CLIENTS)}">{len(CLIENTS)}</p><p>Defence, nuclear, research, police and railway organisations.</p></div><div><p class="mono">Sectors served</p><p class="n" data-to="{len(SECTORS)}">{len(SECTORS)}</p><p>From defence and nuclear to dairy and pharma.</p></div></div></div></section>
 
 <section class="sec" data-theme="light" id="story" style="padding-bottom:0"><div class="wrap"><div class="shead"><div><p class="pill mono">(06) Our story</p><h2 class="h-l" data-split>2014 <span class="serif">onward</span>.</h2></div><p class="lead" data-up>From a workshop in Ahmedabad to installations with the Navy, Army, Railways and DRDO.</p></div></div>{htl(R)}<div style="height:clamp(60px,10vh,120px)"></div></section>
 
@@ -165,7 +173,7 @@ def build_index():
 
 <section class="sec" data-theme="light" style="padding-top:0"><div class="wrap"><div class="shead"><div><p class="pill mono">(08) Sectors</p><h2 class="h-l" data-split>Where it <span class="serif">goes</span>.</h2></div><p class="lead" data-up>Pick a sector to open the product finder filtered to it.</p></div><ul class="rlist">{sect}</ul></div></section>
 
-<section class="sec" data-theme="light" style="padding-top:0"><div class="wrap"><div class="shead"><div><p class="pill mono">(09) Trusted by</p><h2 class="h-m" data-split>15 organisations.</h2></div><a class="btn magnetic" href="clients.html"><span class="lbl">Clients &amp; deliveries</span> <span class="ar">→</span></a></div><div class="lwall" data-stagger>{wall}</div></div></section>
+<section class="sec" data-theme="light" style="padding-top:0"><div class="wrap"><div class="shead"><div><p class="pill mono">(09) Trusted by</p><h2 class="h-m" data-split>{len(CLIENTS)} organisations.</h2></div><a class="btn magnetic" href="clients.html"><span class="lbl">Clients &amp; deliveries</span> <span class="ar">→</span></a></div><div class="lwall" data-stagger>{wall}</div></div></section>
 
 <section class="ending" data-theme="dark"><div class="wrap"><div class="logo3d" data-3d="logo"><img class="l3d-fallback" src="assets/logo/mipl-logo-dark.svg" alt="Maharshi Industries logo" width="300" height="248"></div>
 <p class="pill mono" style="margin-bottom:24px">(10) Make in India</p><h2 class="big" data-split>Navnirmit <span class="serif">Bharat.</span></h2>
@@ -179,7 +187,7 @@ def build_products_index():
     schips=''.join(f'<button class="chip" type="button" data-f="sector" data-v="{e(s)}" aria-pressed="false">{e(s)}</button>' for s in SECTORS)
     lines=''.join(f'<li><a href="products/{L["slug"]}.html" data-reveal-img="{full(L["hero"],R)}"><span class="mono">{L["n"]:02d}</span><span class="t">{e(LN(L))}</span><span class="go mono">{len(L["products"])} ↗</span><span class="thumb">{pic(L["hero"],"",R,sizes="100vw")}</span></a></li>' for L in LINES)
     body=f'''<section class="ihero" data-theme="light"><div class="wrap"><p class="crumb mono"><a href="index.html">Home</a><span>/</span><span>Products</span></p>
-<h1 class="h-xl" data-hsplit>Product <span class="serif">finder</span>.</h1><p class="lead" style="margin-top:26px">{len(ALLP)} solutions across eight lines. Filter by line or sector, or type to search.</p></div></section>
+<h1 class="h-xl" data-hsplit>Product <span class="serif">finder</span>.</h1><p class="lead" style="margin-top:26px">{len(ALLP)} solutions across nine lines. Filter by line or sector, or type to search.</p></div></section>
 <section class="sec" data-theme="light" style="padding-top:20px" id="finder"><div class="wrap finder"><aside class="fpanel" aria-label="Filters">
 <div><label class="mono" for="fq" style="display:block;margin-bottom:10px">Search</label><input id="fq" class="fsearch" type="search" placeholder="e.g. radiation, pipeline, VR" autocomplete="off"></div>
 <fieldset><legend class="mono">Product line</legend><div class="chips"><button class="chip" type="button" data-f="line" data-v="all" aria-pressed="true">All lines</button>{lchips}</div></fieldset>
@@ -187,7 +195,7 @@ def build_products_index():
 <button class="btn" type="button" id="freset" style="align-self:flex-start">Reset filters</button></aside>
 <div><div class="fcount"><p class="mono" id="fcount" role="status" aria-live="polite"></p><p class="mono">Sectors are tagged from each product's own description.</p></div>
 <div class="cards">{''.join(pcard(x,R) for x in ALLP)}</div><p class="fempty">No matching solutions. Try another filter, or <a href="contact.html">ask us</a>.</p></div></div></section>
-<section class="sec" data-theme="dark"><div class="wrap"><div class="shead"><div><p class="pill mono">Browse by line</p><h2 class="h-l" data-split>All eight <span class="serif">lines</span>.</h2></div></div><ul class="rlist">{lines}</ul></div></section>
+<section class="sec" data-theme="dark"><div class="wrap"><div class="shead"><div><p class="pill mono">Browse by line</p><h2 class="h-l" data-split>All nine <span class="serif">lines</span>.</h2></div></div><ul class="rlist">{lines}</ul></div></section>
 <section class="sec" data-theme="light"><div class="wrap">{band(R,"Custom builds","Need something that doesn't exist yet?","contact.html","Tell us the problem")}</div></section>'''
     page('products.html','Products & finder | Maharshi Industries (MIPL)','Find MIPL solutions by product line or sector: robotics, BDDS, underwater ROV, VR & AR, AI & ML, IoBT, industrial automation and special purpose machinery.',body,R,'products.html')
 
@@ -195,7 +203,15 @@ def build_products_index():
 def feats(lst): return '<div class="feats">'+''.join(f'<div><h4>{e(f["title"])}</h4><p>{e(f["text"])}</p></div>' for f in lst)+'</div>'
 def prod_block(p,i,R,L):
     imgs=[u for u in (p.get('images') or [])+(p.get('media') or []) if u and has(u)]
-    media=(f'<div class="media" data-wipe="{"left" if i%2 else "right"}">{pic(imgs[0],p["name"],R)}</div>' if imgs else f'<div class="media noimg" aria-hidden="true"><span class="mono" style="color:#cfcdc6">{e(p["name"])}</span><b>{i:02d}</b></div>')
+    vid=p.get('video')
+    vpath_m=os.path.join(OUT,'assets','video','products','mobile',vid) if vid else ''
+    vpath_d=os.path.join(OUT,'assets','video','products','desktop',vid) if vid else ''
+    wipe="left" if i%2 else "right"
+    if vid and os.path.exists(vpath_d) and os.path.exists(vpath_m):
+        poster=f' poster="{full(imgs[0],R)}"' if imgs else ''
+        media=f'<div class="media" data-wipe="{wipe}"><video muted loop playsinline preload="metadata"{poster} aria-label="{e(p["name"])}"><source src="{R}assets/video/products/mobile/{vid}" type="video/mp4" media="(max-width: 900px)"><source src="{R}assets/video/products/desktop/{vid}" type="video/mp4"></video></div>'
+    else:
+        media=(f'<div class="media" data-wipe="{wipe}">{pic(imgs[0],p["name"],R)}</div>' if imgs else f'<div class="media noimg" aria-hidden="true"><span class="mono" style="color:#cfcdc6">{e(p["name"])}</span><b>{i:02d}</b></div>')
     th=''
     if len(imgs)>1: th='<div class="thumbs">'+''.join(f'<button type="button" data-lb="{full(u,R)}" data-alt="{e(p["name"])}" aria-label="View photo {k+1} of {e(p["name"])}">{pic(u,"",R,sizes="80px")}</button>' for k,u in enumerate(imgs))+'</div>'
     pid=p['id']; tabs=[('Overview',f'<p style="font-size:18px">{e(p["description"])}</p><div class="chips" style="margin-top:18px">{"".join(f"<span class=chip>{e(t)}</span>" for t in tags(p,L))}</div>{th}')]
@@ -221,8 +237,8 @@ def build_products():
         if gal: galh='<section class="sec" data-theme="light" style="padding-top:40px"><div class="wrap"><div class="shead"><div><p class="pill mono">Gallery</p><h2 class="h-m" data-split>In the <span class="serif">field</span>.</h2></div><p class="mono">Click to enlarge</p></div><div class="gal" data-stagger>'+''.join(f'<button type="button" data-lb="{full(g,R)}" data-alt="{e(LN(L))}, photo {j+1}" aria-label="Open photo {j+1}">{pic(g,"",R,sizes="(max-width:900px) 50vw, 25vw")}</button>' for j,g in enumerate(gal))+'</div></div></section>'
         evh=''
         if evs: evh='<section class="sec" data-theme="light" style="padding-top:20px"><div class="wrap"><p class="pill mono" style="margin-bottom:26px">Related deliveries</p><ul class="rlist">'+''.join(f'<li><div class="row" data-reveal-img="{full(ev["image"],R)}"><span class="mono">{ev["year"]}</span><span class="t" style="font-size:clamp(20px,2vw,30px)">{e(ev["title"])}</span><span class="thumb">{pic(ev["image"],"",R,sizes="100vw")}</span></div></li>' for ev in evs)+'</ul></div></section>'
-        prv=LINES[k-1]; nxt=LINES[(k+1)%8]
-        body=f'''<section class="phero2" data-theme="light"><div class="wrap"><p class="crumb mono"><a href="../products.html">Products</a><span>/</span><span>{e(L["short"])}</span><span>· {L["n"]:02d} of 08</span></p>
+        prv=LINES[k-1]; nxt=LINES[(k+1)%len(LINES)]
+        body=f'''<section class="phero2" data-theme="light"><div class="wrap"><p class="crumb mono"><a href="../products.html">Products</a><span>/</span><span>{e(L["short"])}</span><span>· {L["n"]:02d} of {len(LINES):02d}</span></p>
 <div class="grid"><div><h1 class="h-l" data-hsplit>{e(LN(L))}</h1>{f'<p class="lead" style="margin-top:22px;color:var(--fg)">{e(L["lead"])}</p>' if L.get("lead") else ''}<p class="lead" style="margin-top:18px">{e(L["intro"])}</p>
 <div class="chips" style="margin-top:24px">{''.join(f'<span class="chip">{e(s)}</span>' for s in L["sectors"])}</div></div><div class="img" data-wipe="right">{pic(L["hero"],LN(L),R,eager=True,sizes="(max-width:900px) 100vw, 50vw")}</div></div></div></section>
 <section data-theme="light"><div class="wrap"><nav class="subnav" aria-label="Products in this line">{''.join(f'<a class="chip" href="#{p["id"]}">{e(p["name"])}</a>' for p in L["products"])}</nav>{''.join(prod_block(p,i+1,R,L) for i,p in enumerate(L["products"]))}{rel}</div></section>
@@ -236,30 +252,36 @@ def build_about():
     R=''
     life=[l for l in C['lifeAtMipl'] if has(l['image'])]
     mas=''.join(f'<button type="button" data-lb="{full(l["image"],R)}" data-alt="{e(l["title"])}" aria-label="Open photo: {e(l["title"])}">{pic(l["image"],l["title"],R,sizes="(max-width:560px) 100vw, 33vw")}<span class="cap">{e(l["title"])}</span></button>' for l in life)
+    certs=[ct for ct in C.get('certificates',[]) if has(ct['image'])]
+    cert_html=''
+    if certs:
+        cards=''.join(f'<button type="button" class="cert-card" data-lb="{full(ct["image"],R)}" data-alt="{e(ct["title"])}" aria-label="View certificate: {e(ct["title"])}"><span class="ph">{pic(ct["image"],ct["title"],R,sizes="(max-width:560px) 100vw, 33vw")}</span><span class="tx"><span class="mono">{e(ct["year"])}</span><h3>{e(ct["title"])}</h3></span></button>' for ct in certs)
+        cert_html=f'<section class="sec" data-theme="light" style="padding-top:0"><div class="wrap"><div class="shead"><div><p class="pill mono">Certifications</p><h2 class="h-m" data-split>Quality <span class="serif">assurance</span>.</h2></div><p class="mono">Click to enlarge</p></div><div class="certs" data-stagger>{cards}</div></div></section>'
     acc=''.join(f'<details><summary>{e(LN(L))}<span class="pl" aria-hidden="true"></span></summary><div class="ac-body"><p class="mut" style="max-width:640px">{e(L["summary"])}</p><p style="margin-top:12px"><a class="btn" href="products/{L["slug"]}.html">Open {e(L["short"])} <span class="ar">→</span></a></p></div></details>' for L in LINES)
     body=f'''<section class="ihero" data-theme="light"><div class="wrap"><p class="crumb mono"><a href="index.html">Home</a><span>/</span><span>About</span></p><h1 class="h-xl" data-hsplit>Solution for a <span class="serif">smarter</span> world.</h1>
 <div class="wipe-img" data-wipe="center" data-par>{pic("10th-anniversary-of-MIPL.jpg","The MIPL team at the 10th anniversary celebration",R,eager=True,sizes="100vw")}</div></div></section>
 <section class="sec" data-theme="dark"><div class="wrap"><p class="fill" data-fill>{e(CO["intro"])}</p></div></section>
 <section class="sec" data-theme="light"><div class="wrap two"><div><p class="pill mono">Who we are</p><h2 class="h-m" data-split style="margin-top:20px">Engineering for <span class="serif">critical</span> sectors.</h2></div><div class="body" data-up>{''.join(f"<p>{e(p)}</p>" for p in CO["about"])}</div></div>
 <div class="wrap"><div class="facts" data-stagger><div><span class="mono">Founded</span><b data-to="2014" data-from="1990">2014</b></div><div><span class="mono">Group</span><b>{e(CO["group"])}</b></div><div><span class="mono">Based in</span><b>Ahmedabad</b></div><div><span class="mono">Anniversary</span><b><span data-to="10">10</span> years · 2024</b></div></div></div></section>
+{cert_html}
 <section class="sec" data-theme="blue"><div class="wrap two"><div><p class="pill mono">Vision &amp; mission</p><h2 class="h-m" data-split style="margin-top:20px">Technology and <span class="serif">tradition</span>.</h2></div>
 <div class="tabs"><div role="tablist" aria-label="Vision and mission"><button role="tab" id="t-vm-0" aria-controls="p-vm-0" aria-selected="true">Vision</button><button role="tab" id="t-vm-1" aria-controls="p-vm-1" aria-selected="false" tabindex="-1">Mission</button><button role="tab" id="t-vm-2" aria-controls="p-vm-2" aria-selected="false" tabindex="-1">Motto</button></div>
 <div role="tabpanel" id="p-vm-0" aria-labelledby="t-vm-0" tabindex="0"><p class="lead" style="max-width:none">{e(CO["vision"])}</p></div><div role="tabpanel" id="p-vm-1" aria-labelledby="t-vm-1" tabindex="0" hidden><p class="lead" style="max-width:none">{e(CO["mission"])}</p></div>
 <div role="tabpanel" id="p-vm-2" aria-labelledby="t-vm-2" tabindex="0" hidden><p class="h-m">{e(CO["motto"])}.</p><p class="lead" style="margin-top:14px">{e(CO["tagline"])} · {e(CO["taglineEn"])}.</p></div></div></div></section>
 <section class="sec" data-theme="light" style="padding-bottom:0"><div class="wrap"><div class="shead"><div><p class="pill mono">Our story</p><h2 class="h-l" data-split>2014 <span class="serif">onward</span>.</h2></div></div></div>{htl(R)}<div style="height:10vh"></div></section>
-<section class="sec" data-theme="light" style="padding-top:0"><div class="wrap two"><div><p class="pill mono">What we do</p><h2 class="h-m" data-split style="margin-top:20px">Eight <span class="serif">lines</span>.</h2></div><div class="acc">{acc}</div></div></section>
+<section class="sec" data-theme="light" style="padding-top:0"><div class="wrap two"><div><p class="pill mono">What we do</p><h2 class="h-m" data-split style="margin-top:20px">Nine <span class="serif">lines</span>.</h2></div><div class="acc">{acc}</div></div></section>
 <section class="sec" data-theme="dark"><div class="wrap"><div class="shead"><div><p class="pill mono">Life @ MIPL</p><h2 class="h-l" data-split>The <span class="serif">people</span>.</h2></div><p class="mono">Click a photo to enlarge</p></div><div class="masonry">{mas}</div></div></section>
 <section class="sec" data-theme="light"><div class="wrap">{band(R,"Make in India",e(CO["tagline"])+".","careers.html","Work with us")}</div></section>'''
     page('about.html','About | Maharshi Industries (MIPL)','Maharshi Industries Pvt. Ltd., part of the S.S.B.I group, Ahmedabad since 2014: defence and nuclear robotics, AI/ML, AR/VR and automation in line with Make in India.',body,R,'about.html')
 
 def build_clients():
     R=''
-    wall=''.join(f'<div class="lw" tabindex="0"><span class="lg"><img src="assets/img/client/{IM[client_img(c)]["base"].split("/")[-1]}.webp" alt="{e(cname(c))}" width="140" height="70" loading="lazy"></span><span class="nm">{e(cname(c))}</span></div>' for c in CLIENTS)
+    wall=''.join(client_tile(c,R) for c in CLIENTS)
     rl=''.join(f'<li><button type="button" class="row" style="width:100%;text-align:left" data-lb="{full(ev["image"],R)}" data-alt="{e(ev["title"])}" data-reveal-img="{full(ev["image"],R)}"><span class="mono">{ev["year"]}</span><span class="t" style="font-size:clamp(20px,2.1vw,32px)">{e(ev["title"])}</span><span class="go mono">View ↗</span><span class="thumb">{pic(ev["image"],"",R,sizes="100vw")}</span></button></li>' for ev in EVENTS)
     body=f'''<section class="ihero" data-theme="light"><div class="wrap"><p class="crumb mono"><a href="index.html">Home</a><span>/</span><span>Clients</span></p><h1 class="h-xl" data-hsplit>Clients &amp; <span class="serif">deliveries</span>.</h1>
 <p class="lead" style="margin-top:26px">MIPL works primarily with major government research organisations, defence forces and public-sector institutions across India.</p>
 <div class="wipe-img" data-wipe="left" data-par>{pic("ValsuraEXPO.jpg","MIPL AI and VR showcase at INS Valsura",R,eager=True,sizes="100vw")}</div></div></section>
-<section class="sec" data-theme="light"><div class="wrap"><div class="shead"><div><p class="pill mono">Logo wall</p><h2 class="h-l" data-split><span data-to="15">15</span> <span class="serif">organisations</span>.</h2></div><p class="mono">Hover or focus a logo</p></div><div class="lwall" data-stagger>{wall}</div></div></section>
+<section class="sec" data-theme="light"><div class="wrap"><div class="shead"><div><p class="pill mono">Logo wall</p><h2 class="h-l" data-split><span data-to="{len(CLIENTS)}">{len(CLIENTS)}</span> <span class="serif">organisations</span>.</h2></div><p class="mono">Hover or focus a logo</p></div><div class="lwall" data-stagger>{wall}</div></div></section>
 <section class="sec" data-theme="dark"><div class="wrap"><div class="shead"><div><p class="pill mono">Deliveries &amp; milestones</p><h2 class="h-l" data-split>In the <span class="serif">field</span>.</h2></div><p class="mono">Hover to preview · click to enlarge</p></div><ul class="rlist">{rl}</ul></div></section>
 <section class="sec" data-theme="light"><div class="wrap">{band(R,"Next delivery","Your project could be next.","contact.html","Contact us")}</div></section>'''
     page('clients.html','Clients & Deliveries | Maharshi Industries (MIPL)','Clients and recent deliveries of Maharshi Industries: DRDO-INMAS, BARC, Indian Navy, Indian Army, Indian Railways, NPCIL, NFC and more.',body,R,'clients.html')
@@ -305,5 +327,5 @@ def build_404():
 
 build_index(); build_products_index(); build_products(); build_about(); build_clients(); build_careers(); build_contact(); build_404()
 pages=['','products.html']+[f'products/{L["slug"]}.html' for L in LINES]+['about.html','clients.html','careers.html','contact.html']
-open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOMAIN}{p}</loc></url>\n' for p in pages)+'</urlset>\n')
+open(os.path.join(OUT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOMAIN}{p}</loc></url>\n' for p in pages)+'</urlset>\n')
 print('ok', len(ALLP),'products', SECTORS)

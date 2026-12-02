@@ -20,6 +20,7 @@ PAGES = [
     "404.html",
     "products/robotics.html",
     "products/bomb-detection-disposal.html",
+    "products/drones-uav.html",
     "products/underwater-rov.html",
     "products/vr-ar.html",
     "products/ai-ml.html",
