@@ -34,6 +34,10 @@ LN=lambda L: L['title'].split(' —')[0]
 IDX=[dict(t='Home',u='index.html',k='Page'),dict(t='Products & finder',u='products.html',k='Page'),dict(t='About MIPL',u='about.html',k='Page',s='company vision mission history S.S.B.I'),
  dict(t='Clients & deliveries',u='clients.html',k='Page',s='DRDO BARC Navy Army Railways events'),dict(t='Careers',u='careers.html',k='Page',s='jobs work cv'),dict(t='Contact',u='contact.html',k='Page',s='email phone address enquiry')]
 IDX+=[dict(t=LN(L),u=f'products/{L["slug"]}.html',k='Product line',s=(L['summary']+' '+('nano quadcopter kamikaze' if L['slug']=='drones-uav' else '')).strip()) for L in LINES]
+IDX+=[
+ dict(t='Mini ROV for the Indian Army (Underwater 3D)',u='mini-rov.html',k='Flagship',s='underwater ROV army defence inspection surveillance EOD 3D'),
+ dict(t='Mini ROV EOD Robot (flagship, 3D)',u='mini-rov-eod.html',k='Flagship',s='Defence Indian Army EOD bomb disposal robot telescopic arm tracked 3D')
+]
 IDX+=[dict(t=x['p']['name'],u=f'products/{x["L"]["slug"]}.html#{x["p"]["id"]}',k=('Drones & UAV' if x['L']['slug']=='drones-uav' else LN(x['L'])),s=(' '.join(x['tags'])+' '+x['p'].get('kw_extra','')+' '+x['p'].get('description','')[:160]).strip()) for x in ALLP]
 IDX+=[dict(t=f'{s} solutions',u=f'products.html?sector={s}',k='Sector') for s in SECTORS]
 IDX+=[dict(t=CT['email'],u='mailto:'+CT['email'],k='Email'),dict(t=CT['mobile'],u='tel:+919727388634',k='Phone')]
@@ -244,7 +248,8 @@ def prod_block(p,i,R,L):
         media=f'<div class="media noimg" aria-hidden="true"><span class="mono">{e(p["name"])}</span><b>{i:02d}</b></div>'
     th=''
     if len(imgs)>1: th='<div class="thumbs">'+''.join(f'<button type="button" data-lb="{full(u,R)}" data-lb-group="prod" data-alt="{e(p["name"])}" aria-label="View photo {k+1} of {e(p["name"])}">{pic(u,"",R,sizes="80px")}</button>' for k,u in enumerate(imgs))+'</div>'
-    pid=p['id']; tabs=[('Overview',f'<p style="font-size:18px">{e(p["description"])}</p><div class="chips" style="margin-top:18px">{"".join(f"<span class=chip>{e(t)}</span>" for t in tags(p,L))}</div>{th}')]
+    pid=p['id']; cta3d=f'<p style="margin-top:20px"><a class="btn solid magnetic" href="{R}mini-rov-eod.html"><span class="lbl">New · Explore the Mini ROV in 3D</span> <span class="ar">↗</span></a></p>' if pid=='minirov-eod' else ''
+    tabs=[('Overview',f'<p style="font-size:18px">{e(p["description"])}</p><div class="chips" style="margin-top:18px">{"".join(f"<span class=chip>{e(t)}</span>" for t in tags(p,L))}</div>{cta3d}{th}')]
     if p.get('specs'): tabs.append(('Specifications','<ul class="speclist">'+''.join(f'<li>{e(s)}</li>' for s in p['specs'])+'</ul>'))
     if p.get('features'): tabs.append(('Features',feats(p['features'])))
     if p.get('industries'): tabs.append(('Industries',feats(p['industries'])))
@@ -270,7 +275,7 @@ def build_products():
         prv=LINES[k-1]; nxt=LINES[(k+1)%len(LINES)]
         body=f'''<section class="phero2" data-theme="light"><div class="wrap"><p class="crumb mono"><a href="../products.html">Products</a><span>/</span><span>{e(L.get("label",L["short"]))}</span><span>· {L["n"]:02d} of {len(LINES):02d}</span></p>
 <div class="grid"><div><h1 class="h-l" data-hsplit>{e(LN(L))}</h1>{f'<p class="lead" style="margin-top:22px;color:var(--fg)">{e(L["lead"])}</p>' if L.get("lead") else ''}<p class="lead" style="margin-top:18px">{e(L["intro"])}</p>
-<div class="chips" style="margin-top:24px">{''.join(f'<span class="chip">{e(s)}</span>' for s in L["sectors"])}</div></div><div class="img" data-wipe="right">{pic(L["hero"],LN(L),R,eager=True,sizes="(max-width:900px) 100vw, 50vw")}</div></div></div></section>
+<div class="chips" style="margin-top:24px">{''.join(f'<span class="chip">{e(s)}</span>' for s in L["sectors"])}</div>{f'<p style="margin-top:28px"><a class="btn solid magnetic" href="{R}mini-rov.html"><span class="lbl">New · Mini ROV for the Indian Army</span> <span class="ar">↗</span></a></p>' if L["slug"]=="underwater-rov" else ''}</div><div class="img" data-wipe="right">{pic(L["hero"],LN(L),R,eager=True,sizes="(max-width:900px) 100vw, 50vw")}</div></div></div></section>
 <section data-theme="light"><div class="wrap"><nav class="subnav" aria-label="Products in this line">{''.join(f'<a class="chip" href="#{p["id"]}">{e(p.get("short",p["name"]))}</a>' for p in L["products"])}</nav>{''.join(prod_block(p,i+1,R,L) for i,p in enumerate(L["products"]))}{rel}</div></section>
 {why}{galh}{evh}
 <section class="sec" data-theme="light" style="padding-top:20px"><div class="wrap two"><div><p class="pill mono">Quick reference</p><h2 class="h-m" data-split style="margin-top:20px">Specs at a <span class="serif">glance</span>.</h2></div><div class="acc">{acc}</div></div></section>
@@ -357,6 +362,6 @@ def build_404():
     page('404.html','Page not found | Maharshi Industries (MIPL)','The page you are looking for does not exist.',body,'')
 
 build_index(); build_products_index(); build_products(); build_about(); build_clients(); build_careers(); build_contact(); build_404()
-pages=['','products.html']+[f'products/{L["slug"]}.html' for L in LINES]+['about.html','clients.html','careers.html','contact.html']
+pages=['','products.html']+[f'products/{L["slug"]}.html' for L in LINES]+['mini-rov.html','mini-rov-eod.html','about.html','clients.html','careers.html','contact.html']
 open(os.path.join(OUT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOMAIN}{p}</loc></url>\n' for p in pages)+'</urlset>\n')
 print('ok', len(ALLP),'products', SECTORS)
